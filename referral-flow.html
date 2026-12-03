@@ -1,0 +1,292 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>紹介制度のしくみ</title><meta name="robots" content="noindex,nofollow,noarchive"><style>
+:root{--bg:#f3f5f8;--fg:#1d1d1f;--sub:#5b6270;--card:#fff;--bd:#dde1e7;--h:#0b3d91;--green:#06c755;--me:#8de055;--chat:#9bb9d9;
+--auto:#e6f0ff;--autot:#1a56c4;--kumi:#ffe9f0;--kumit:#c2185b;--cust:#fff4dc;--custt:#9a6500;--rec:#e8f7ee;--rect:#1b7a3e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#17181b;--fg:#f1f1f3;--sub:#a8adb8;--card:#24262b;--bd:#3a3d44;--h:#9dbdff;--me:#5aa832;--chat:#2e3b4c;
+--auto:#1d2a44;--autot:#9dbdff;--kumi:#3d2230;--kumit:#ff9cc0;--cust:#3a3020;--custt:#ffd27a;--rec:#1c3326;--rect:#8fe0ad}}
+:root[data-theme="dark"]{--bg:#17181b;--fg:#f1f1f3;--sub:#a8adb8;--card:#24262b;--bd:#3a3d44;--h:#9dbdff;--me:#5aa832;--chat:#2e3b4c;--auto:#1d2a44;--autot:#9dbdff;--kumi:#3d2230;--kumit:#ff9cc0;--cust:#3a3020;--custt:#ffd27a;--rec:#1c3326;--rect:#8fe0ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Hiragino Sans",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5em;margin:.2em 0}h2{font-size:1.25em;color:var(--h);margin:2em 0 .6em;border-left:6px solid var(--green);padding-left:10px}
+.lead{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:12px 0}
+.lead .big{font-size:1.2em;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.tile{border-radius:12px;padding:12px 14px;font-weight:600}
+.t1{background:var(--rec);color:var(--rect)}.t2{background:var(--auto);color:var(--autot)}.t3{background:var(--cust);color:var(--custt)}
+.step{display:grid;grid-template-columns:1fr 330px;gap:22px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:16px 0;align-items:start}
+@media (max-width:760px){.step{grid-template-columns:1fr}}
+.num{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:1.2em;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:1.15em;margin:.5em 0}.step ul{padding-left:1.2em;margin:.4em 0}.step li{margin:.25em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:.85em;font-weight:700;padding:3px 10px;border-radius:999px}
+.auto{background:var(--auto);color:var(--autot)}.kumi{background:var(--kumi);color:var(--kumit)}.cust{background:var(--cust);color:var(--custt)}.rec{background:var(--rec);color:var(--rect)}
+div.rec{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600}
+.phone{border:3px solid #333;border-radius:26px;overflow:hidden;background:var(--chat);max-width:330px}
+.bar{background:#1f2a37;color:#fff;font-weight:700;text-align:center;padding:8px;font-size:.9em}
+.chat{padding:10px;display:flex;flex-direction:column}
+.who{font-size:.72em;color:#fff;margin:8px 4px 2px;text-shadow:0 1px 2px rgba(0,0,0,.5)}.who.r{text-align:right}
+.b{white-space:pre-wrap;font-size:14px;border-radius:16px;padding:9px 12px;margin:3px 0;max-width:270px;box-shadow:0 1px 2px rgba(0,0,0,.2);color:#111}
+.b.shop{background:#fff;align-self:flex-start}.b.me{background:#8de055;align-self:flex-end}
+details.b summary{list-style:none;cursor:pointer}details.b summary::-webkit-details-marker{display:none}
+.hd{display:block}.more{display:block;color:#06c755;font-weight:700;font-size:.85em;margin-top:4px}details[open] .more{display:none}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.sheet{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.sheet .tn{background:var(--rec);color:var(--rect);font-weight:700;padding:8px 12px}
+.sheet table{width:100%;border-collapse:collapse;font-size:.9em}.sheet td,.sheet th{border-top:1px solid var(--bd);padding:6px 10px;text-align:left}
+.sheet .note{font-size:.85em;color:var(--sub);padding:8px 12px}
+.q{background:var(--card);border:2px solid var(--green);border-radius:16px;padding:16px 18px}
+.opt{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0}.opt.best{border:2px solid var(--green);background:var(--rec)}
+.opt b{font-size:1.05em}.opt .why{color:var(--sub);font-size:.92em;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.card .ic{font-size:1.6em}.card b{display:block;margin:4px 0}.card div{color:var(--sub);font-size:.93em}
+.small{color:var(--sub);font-size:.9em}
+</style></head><body><div class="wrap">
+<h1>🤝 紹介制度のしくみ（12/2〜）</h1>
+<div class="lead"><div class="big">お客さまがボタンを押すと、紹介用のリンクが自動で届く。<br>だれの紹介かも、最初の返事も自動。</div>
+<div class="tiles"><div class="tile t1">✅ 12/2 から本番</div>
+<div class="tile t2">💴 費用 0円（お礼のお知らせだけ月200通の枠を少し使う）</div>
+<div class="tile t3">🙌 くみさんは、注文からいつもどおり</div></div></div>
+
+<h2>流れ（架空の人：紹介する田中さん → はじめての佐藤さん）</h2>
+<p class="small">右の携帯の画面が、お客さまに実際に見える文です（吹き出しは押すと全文）</p>
+<section class="step"><div class="txt"><div class="num">1</div><h3>田中さんが、メニューの「🤝 お仲間に紹介」を押す</h3><div class="chips"><span class="chip cust">👤 お客さま</span><span class="chip auto">🤖 自動</span></div><ul><li>押すだけで、案内が<b>自動で</b>届く（だれも手で返さなくてよい）</li><li>「ポイント」「紹介したい」など、言葉で打っても同じ</li></ul></div><div class="phone"><div class="bar">RUNSPO</div><div class="chat"><div class="who r">👤 田中さん（ボタンを押すとこの文字が送られる）</div><div class="b me">紹介</div><div class="who">🤖 LINEの自動の返事</div><div class="b shop">🤝 お仲間に紹介
+
+ご案内をお送りします😊
+（届かない時は
+このトークで一言ください）</div><div class="who">🤖 ボット（値段はいつも今の値段）</div><details class="b shop"><summary><span class="hd">🤝 お仲間へのご紹介
+
+シャトル代を抑えたいお仲間に
+ランスポを教えていただけたら
+うれしいです😊
+</span><span class="more">▼ 続きを見る（全399字）</span></summary><div class="rest">━━━━━━━━━━
+🎁 ご紹介のお仲間には
+━━━━━━━━━━
+LINEからのご注文を
+ご紹介の価格でご案内します
+
+例）DR-14（1本・12球）
+エアロセンサ500の方に
+当店のフリマ¥5,200→EC¥4,500
+→ ご紹介 ¥4,340✨
+どの商品も、当店のフリマより
+1本¥640〜¥860お安く
+※フリマは送料込み・値下げ前の価格
+
+✅ はじめてのご注文は送料無料
+
+━━━━━━━━━━
+💐 ご紹介くださった方にも
+━━━━━━━━━━
+✅ お仲間がリンクを押して
+文を送ってくださったら、
+ご自身のLINEからのご注文も
+ご紹介の価格に
+✅ 店から感謝のお礼
+ランスポがはじめてのお仲間が
+買った1本につき¥100
+（2回目以降の分にも付きます）
+次のお買い物でお値引きします</div></details><details class="b shop"><summary><span class="hd">📩 ご紹介のしかた
+
+① このトークに
+名字とお電話番号を送る
+例）田中 090-1234-5678
+</span><span class="more">▼ 続きを見る（全223字）</span></summary><div class="rest">② ご紹介用のリンクが
+すぐに届きます
+
+③ リンクをお仲間に送るだけ
+
+・どなたでもご紹介いただけます
+（お買い物は不要です）
+・お礼は、ランスポがはじめての
+お仲間ご本人の分だけです
+
+🔒 お電話番号はご本人の確認と
+お礼の管理だけに使います
+・公開しません
+（お仲間にも見えません）
+・お仲間に見えるのは
+送っていただいたお名前だけです</div></details><details class="b shop"><summary><span class="hd">📝 くわしい決まり
+
+🔸 お礼の対象のお仲間
+ランスポで初めて
+お買い物される方・チーム
+（前にお買い物された方は</span><span class="more">▼ 続きを見る（全487字）</span></summary><div class="rest">ご紹介の価格だけ使えます）
+
+🔸 数えるもの
+DR・金標401（1本＝12球）
+YONEX・お試しは数えません
+
+🔸 お礼が付かないご注文
+・ご自身、ご家族のご注文
+・ご自身が買う係のチーム
+・ご自身と同じご住所か
+お電話番号のご注文
+・当店の担当がすでに
+ご案内中の方のご注文
+（あとで分かった時は
+取り消しになります）
+
+🔸 大口（50本以上）
+お礼は1回のご注文につき
+¥5,000まで
+
+🔸 お知らせの時期
+遅くとも、お仲間が買った
+翌々月のはじめ
+（大口は届いた翌々月のはじめ）
+届かない時は、このトークで
+一言ください
+
+🔸 使い方
+・このLINEか、担当への
+直接のご注文で使えます
+・ご本人だけ使えます
+・ECサイトでは使えません
+・現金には換えられません
+
+🔸 期限
+最後にお礼が付いた月末から半年
+（消える前に1回お知らせします）
+
+🔸 送料
+合計¥17,000以上は無料
+
+※内容は変わることがあります
+（変える時は前にお知らせします）</div></details></div></div></section><section class="step"><div class="txt"><div class="num">2</div><h3>田中さんが、名字とお電話番号を送る</h3><div class="chips"><span class="chip cust">👤 お客さま</span><span class="chip auto">🤖 自動</span><span class="chip rec">🗂️ 記録</span></div><ul><li>すぐに<b>田中さん専用のリンク</b>が自動で届く</li><li>お電話番号は本人確認とお礼の管理だけ・公開しない</li><li>押してから7日の間なら、夜でも次の日でもよい</li></ul><div class="rec">🗂️ 記録の表に1行：SH01 田中（登録した日）</div></div><div class="phone"><div class="bar">RUNSPO</div><div class="chat"><div class="who r">👤 田中さん</div><div class="b me">田中 090-1234-5678</div><div class="who">🤖 ボット</div><details class="b shop"><summary><span class="hd">田中さま、ご登録
+ありがとうございます😊
+
+📎 ご紹介用のリンクです
+https://runspo26.com/s/?n=SH01&amp;k=田中
+</span><span class="more">▼ 続きを見る（全241字）</span></summary><div class="rest">このリンクをお仲間に
+送ってください
+・どのお仲間にも同じリンクで
+大丈夫です
+・お仲間は押して送信するだけです
+・特典のご案内は
+自動ですぐ届きます
+
+📣 SNSに載せる時のお願い
+店からお礼が出る紹介だと
+分かるよう「#PR」などの
+一言を添えてください
+
+🔁 リンクは、画面下のメニュー
+「お仲間に紹介」を押せば
+いつでも出てきます</div></details></div></div></section><section class="step"><div class="txt"><div class="num">3</div><h3>田中さんが、そのリンクを佐藤さんに送る</h3><div class="chips"><span class="chip cust">👤 お客さま</span></div><ul><li>田中さんが自分の言葉で、LINEなどで送るだけ</li><li>店は何もしない</li></ul></div><div class="phone"><div class="bar">田中さん → 佐藤さん</div><div class="chat"><div class="who r">👤 田中さん（添える言葉は田中さんの自由）</div><div class="b me">runspo26.com/s/…</div></div></div></section><section class="step"><div class="txt"><div class="num">4</div><h3>佐藤さんが、リンクを押して「送信」</h3><div class="chips"><span class="chip cust">👤 お客さま</span><span class="chip auto">🤖 自動</span><span class="chip rec">🗂️ 記録</span></div><ul><li>ランスポのLINEが開き、<b>文がもう入っている</b> → 送信を押すだけ</li><li>だれの紹介かが<b>自動で記録</b>され、特典と価格の一覧も<b>自動で</b>届く</li><li>🌟 この時から<b>田中さんも営業価格</b></li><li>送信しないと記録されない（押しただけでは分からない）</li></ul><div class="rec">🗂️ 記録の表に1行：佐藤 ← SH01 田中の紹介</div></div><div class="phone"><div class="bar">RUNSPO</div><div class="chat"><div class="who r">👤 佐藤さん（入っている文をそのまま送信）</div><div class="b me">こんにちは！
+田中さんの紹介で来ました😊
+このまま送信を押してください
+
+（紹介No.SH01）</div><div class="who">🤖 ボット</div><details class="b shop"><summary><span class="hd">はじめまして！
+ランスポです😊
+田中さまからのご紹介、
+ありがとうございます
+
+━━━━━━━━━━</span><span class="more">▼ 続きを見る（全396字）</span></summary><div class="rest">🎁 田中さまのご紹介なので
+━━━━━━━━━━
+LINEからのご注文は
+ご紹介の価格でご案内できます
+
+1本あたり
+・当店のフリマより¥640〜¥860お安く
+・ECより¥120〜¥210お安く
+※フリマは送料込み・値下げ前の価格
+👇 次のメッセージに全商品の価格
+
+✅ はじめてのご注文は送料無料
+
+🏸 迷ったら、今お使いの
+シャトルを教えてください
+合いそうなものをご案内します
+
+🛒 ご注文は、ほしい商品と本数を
+このトークに送ってください
+担当からご返信します
+（9:00〜21:00）
+お支払い：振込・PayPay・代引き
+※画面下の「ご注文はこちら」は
+ECの価格になります
+
+💳 カード払いもできます
+カードの時はECの価格です
+このトークでお支払いの
+リンクをお送りします</div></details><details class="b shop"><summary><span class="hd">📋 ご紹介の価格（1本・12球）
+当店のフリマ・ECの価格とくらべて
+
+■ DR-10
+エアロセンサ200〜300の方に
+フリマ¥4,200→EC¥3,500</span><span class="more">▼ 続きを見る（全431字）</span></summary><div class="rest">→ ご紹介 ¥3,380✨
+
+■ DR-12
+エアロセンサ400の方に
+フリマ¥4,500→EC¥4,000
+→ ご紹介 ¥3,860✨
+
+■ DR-14
+エアロセンサ500の方に
+フリマ¥5,200→EC¥4,500
+→ ご紹介 ¥4,340✨
+
+■ DR-15
+エアロセンサ600の方に
+フリマ¥6,500→EC¥6,000
+→ ご紹介 ¥5,790✨
+
+■ 金標401
+エアロセンサ500の方に
+フリマ¥5,000→EC¥4,500
+→ ご紹介 ¥4,340✨
+
+※フリマは送料込み・値下げ前の価格
+LINEの送料は、はじめてのご注文と
+合計¥17,000以上で無料
+（それ以外は¥800〜）
+
+原産国：中国
+特定商取引法の表記
+https://runspo.square.site/page-2</div></details></div></div></section><section class="step"><div class="txt"><div class="num">5</div><h3>佐藤さんが注文 → くみさんがいつもどおり返事</h3><div class="chips"><span class="chip cust">👤 お客さま</span><span class="chip kumi">👩 くみさん</span></div><ul><li>くみさんは<b>注文・質問の返事から</b>（最初の返事はボット）</li><li>売上報告に紹介No.は<b>書かなくてよい</b>（だれの紹介かは月末に道具が結ぶ）</li><li>支払い＝振込・PayPay・代引き／カードはこのトークでお支払いのリンク</li></ul></div><div class="phone"><div class="bar">RUNSPO</div><div class="chat"><div class="who r">👤 佐藤さん</div><div class="b me">DR-14を3本ください</div><div class="who">👩 くみさん</div><div class="b shop">（いつもどおりのご案内）</div></div></div></section><section class="step"><div class="txt"><div class="num">6</div><h3>月末にお礼が付く → 田中さんはいつでも残りが見える</h3><div class="chips"><span class="chip auto">🤖 自動</span><span class="chip rec">🗂️ 記録</span></div><ul><li>佐藤さんが3本 → 3本 × ¥100 ＝ <b>¥300</b>（2回目以降の買い物にも付く）</li><li>お礼が付いたら、ボットから田中さんへお知らせ</li><li>田中さんはボタンか「ポイント」で、<b>いつでも</b>リンクとお礼の残りが見える</li></ul><div class="rec">🗂️ 記録の表に1行：月末 SH01 ＋¥300</div></div><div class="phone"><div class="bar">RUNSPO</div><div class="chat"><div class="who r">👤 田中さん</div><div class="b me">ポイント</div><div class="who">🤖 LINEの自動の返事</div><div class="b shop">🤝 お仲間に紹介
+
+ご案内をお送りします😊
+（届かない時は
+このトークで一言ください）</div><div class="who">🤖 ボット</div><details class="b shop"><summary><span class="hd">💐 田中さま、いつも
+ありがとうございます
+
+📎 ご紹介用のリンク
+https://runspo26.com/s/?n=SH01&amp;k=田中
+</span><span class="more">▼ 続きを見る（全159字）</span></summary><div class="rest">💰 今使えるお礼：¥300
+⏰ 期限：2027年6月30日
+
+✅ ご紹介の価格で
+ご注文いただけます
+
+🔁 リンクとお礼の残りは
+画面下の「お仲間に紹介」で
+いつでも見られます</div></details></div></div></section><section class="step"><div class="txt"><div class="num">7</div><h3>田中さんの次の注文で ¥300 引く</h3><div class="chips"><span class="chip kumi">👩 くみさん</span><span class="chip rec">🗂️ 記録</span></div><ul><li>引くのは営業価格アプリの確認の文の中だけ（口で値引きしない）</li><li>使ったらすぐ残りが減る</li></ul><div class="rec">🗂️ 記録の表に1行：使った日 SH01 −¥300</div></div><div class="phone"><div class="bar">RUNSPO</div><div class="chat"><div class="who">👩 くみさん（確認の文の1行）</div><div class="b shop">💐 ご紹介のお礼 −¥300
+（残り¥0）
+📎 ご紹介用のリンク
+https://runspo26.com/s/?n=SH01&amp;k=田中</div></div></div></section>
+
+<h2>記録の表（会計管理「紹介」タブ・1枚）</h2>
+<div class="sheet"><table><tr><th>種類</th><th>紹介No.</th><th>中身</th></tr>
+<tr><td>紹介者</td><td>SH01</td><td>田中（お電話番号も入る・営業の連絡には使わない）</td></tr>
+<tr><td>お仲間</td><td>SH01</td><td>佐藤（田中さんの紹介）</td></tr>
+<tr><td>お礼</td><td>SH01</td><td>＋¥300（付いた）／−¥300（使った）</td></tr></table>
+<div class="note">書くのはボットと道具だけ（人は書かない）。残り＝お礼の行の足し算 → 田中さんの画面にすぐ出る</div></div>
+
+<h2>👆 さわってテストしてください（本番の記録は汚れない）</h2>
+<div class="cards">
+<div class="card"><div class="ic">①</div><b>RUNSPOのLINEで「紹介テスト」</b><div>案内が届く</div></div>
+<div class="card"><div class="ic">②</div><b>「テスト 090-0000-0000」</b><div>本物の番号でなくてよい → リンクが届く</div></div>
+<div class="card"><div class="ic">③</div><b>リンクをほかのメンバーへ</b><div>押して「送信」してもらう → 価格の一覧が届く</div></div>
+<div class="card"><div class="ic">④</div><b>「ポイントテスト」</b><div>リンクとお礼の残りが見える</div></div>
+</div>
+<p class="small">🔴 メニューの「お仲間に紹介」は押して見るだけ。そこで名字と電話を送ると本物の登録になります</p>
+
+<h2>✏️ 直したい所があったら</h2>
+<div class="cards">
+<div class="card"><div class="ic">💬</div><b>言葉・見た目の直し</b><div>自分のCCに言えば、そのCCが直す</div></div>
+<div class="card"><div class="ic">🛠️</div><b>大きい変更</b><div>値段・お礼・条件・流れ・ボットの動き → フジCCへ</div></div>
+<div class="card"><div class="ic">🗓️</div><b>12月中に作る物</b><div>月末にお礼を付ける・アプリでお礼を引く・お知らせ（最初のお礼は早くて12/31）</div></div>
+</div>
+<p class="small">詳しくは自分のCCに「K028 紹介制度について教えて」</p>
+</div></body></html>
