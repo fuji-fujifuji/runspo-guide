@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>「Muse経由」ってなに？｜スキルM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "BIZ UDPGothic", -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: linear-gradient(135deg, #f8f9fc 0%, #e8eef9 100%);
+  color: #1a1a2e; line-height: 1.6; padding: 16px; font-size: 16px;
+}
+.container { max-width: 480px; margin: 0 auto; }
+header {
+  background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);
+  color: #fff; padding: 24px 20px; border-radius: 14px; margin-bottom: 12px; text-align: center;
+}
+header h1 { font-size: 1.55em; }
+header p { font-size: .92em; opacity: .95; margin-top: 4px; }
+
+/* 数字タイル */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.tile { background: #fff; border-radius: 12px; padding: 10px 4px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.tile .ic { font-size: 1.5em; line-height: 1.2; }
+.tile .v { font-weight: 700; font-size: 1.05em; }
+.tile .s { font-size: .8em; color: #555; }
+
+.card {
+  background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06); border-top: 6px solid #4285F4;
+}
+.card.green { border-top-color: #34A853; }
+.card.yellow { border-top-color: #FBBC04; }
+.card.red { border-top-color: #EA4335; }
+.card.gray { border-top-color: #9aa0a6; }
+h2 { font-size: 1.12em; margin-bottom: 12px; color: #1967d2; }
+.green h2 { color: #1e8e3e; } .yellow h2 { color: #b06000; } .red h2 { color: #d93025; } .gray h2 { color: #3c4043; }
+
+/* しくみの図 */
+.flow { display: grid; gap: 0; }
+.node { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 12px; }
+.node .ic { font-size: 1.7em; flex: 0 0 36px; text-align: center; }
+.node .t { font-weight: 700; }
+.node .s { font-size: .86em; color: #444; }
+.muse { background: #f3e8fd; }
+.folder { background: #fef7e0; }
+.cc { background: #e8f0fe; }
+.arrow { text-align: center; font-size: .86em; color: #5f6368; padding: 3px 0; }
+.arrow b { color: #d93025; }
+.loop { margin-top: 8px; text-align: center; font-size: .9em; background: #e6f4ea; border-radius: 10px; padding: 6px; }
+.fuji { margin-top: 8px; text-align: center; font-size: .95em; border: 2px dashed #9aa0a6; border-radius: 10px; padding: 6px; }
+
+/* 止まる所 */
+.stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stop { background: #fce8e6; border-radius: 10px; padding: 10px 4px; text-align: center; font-size: .88em; font-weight: 700; }
+.stop .ic { font-size: 1.5em; display: block; }
+.then { margin-top: 10px; text-align: center; font-size: .93em; }
+.lock { margin-top: 8px; background: #f1f3f4; border-radius: 10px; padding: 8px 10px; font-size: .9em; }
+
+/* 実例グラフ */
+.big { text-align: center; font-size: 2em; font-weight: 700; color: #1967d2; line-height: 1.2; }
+.big small { font-size: .45em; color: #3c4043; font-weight: 400; }
+.bars { margin-top: 12px; display: grid; gap: 8px; }
+.bar .lb { display: flex; justify-content: space-between; font-size: .88em; }
+.bar .track { background: #f1f3f4; border-radius: 6px; height: 16px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 6px; }
+.before .fill { background: #bdc1c6; width: 100%; }
+.after .fill { background: #4285F4; width: 92.3%; }
+.cap { margin-top: 10px; font-size: .88em; color: #3c4043; }
+
+ul.pt { margin-left: 1.1em; }
+ul.pt li { margin: 2px 0; }
+details { margin-top: 10px; background: #f8f9fa; border-radius: 10px; padding: 8px 12px; }
+summary { cursor: pointer; color: #1967d2; font-weight: 700; font-size: .93em; }
+details ul { margin: 6px 0 0 1.1em; font-size: .92em; }
+footer { text-align: center; font-size: .85em; color: #5f6368; padding: 6px 0 24px; }
+@media (max-width: 600px) { body { padding: 10px; } header h1 { font-size: 1.4em; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🤝「Muse経由」ってなに？</h1>
+  <p>フジのCCの新しいスキル「M」（12/6〜）</p>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="ic">⏱️</div><div class="v">10秒ごと</div><div class="s">CCが見に行く</div></div>
+  <div class="tile"><div class="ic">✂️</div><div class="v">コピペ 0</div><div class="s">フジの手間</div></div>
+  <div class="tile"><div class="ic">👀</div><div class="v">見るだけ</div><div class="s">フジの役</div></div>
+</div>
+
+<div class="card">
+  <h2>🗺️ しくみ</h2>
+  <div class="flow">
+    <div class="node muse"><div class="ic">🤖</div><div><div class="t">Muse が依頼を置く</div><div class="s">Muse＝フジが使う別のAI</div></div></div>
+    <div class="arrow">▼</div>
+    <div class="node folder"><div class="ic">📁</div><div><div class="t">共有フォルダ</div><div class="s">フジのGoogleドライブ</div></div></div>
+    <div class="arrow">▼ <b>10秒以内</b>に気づく</div>
+    <div class="node cc"><div class="ic">🖥️</div><div><div class="t">フジのCC が実行</div><div class="s">返事も同じフォルダへ</div></div></div>
+  </div>
+  <div class="loop">🔁 Muse が返事を読む → くり返し</div>
+  <div class="fuji">👀 フジは Muse の画面で見るだけ</div>
+</div>
+
+<div class="card red">
+  <h2>🛑 ここは止まってフジに確認</h2>
+  <div class="stops">
+    <div class="stop"><span class="ic">📏</span>チーム共通の<br>ルール変更</div>
+    <div class="stop"><span class="ic">💴</span>お金・<br>外への送信</div>
+    <div class="stop"><span class="ic">📤</span>チームへの<br>反映</div>
+  </div>
+  <div class="then">それ以外は「フジのOK済み」として進む</div>
+  <div class="lock">🔒 パスワード・口座・お客さま情報は<b>置かない</b></div>
+</div>
+
+<div class="card yellow">
+  <h2>📊 実例（12/6）</h2>
+  <div class="big">−3,076字 <small>（−7.7%）</small></div>
+  <div class="bars">
+    <div class="bar before"><div class="lb"><span>結論一覧 前</span><span>39,763字</span></div><div class="track"><div class="fill"></div></div></div>
+    <div class="bar after"><div class="lb"><span>結論一覧 後</span><span>36,687字</span></div><div class="track"><div class="fill"></div></div></div>
+  </div>
+  <div class="cap">タスク表の「フジOK Muse経由」は、この流れで決めた印</div>
+</div>
+
+<div class="card gray">
+  <h2>🙋 みんなは？</h2>
+  <ul class="pt">
+    <li>今は <b>フジのPCだけ</b>（何もしなくてOK）</li>
+    <li>使うには Muse・自分のGoogleドライブ・CCにスキルM の3つ</li>
+    <li>使ってみたい人は フジに声をかけてね</li>
+  </ul>
+  <details>
+    <summary>くわしく（フォルダの使い方）</summary>
+    <ul>
+      <li>話題ごとにフォルダを1つ作り、その中でやりとりする</li>
+      <li>ファイルの名前に「誰から誰へ」を入れて、取り違えないようにしている</li>
+      <li>いくつもの話を同時に進めても混ざらない</li>
+    </ul>
+  </details>
+</div>
+
+<footer>2026/12/6 作成</footer>
+</div>
+</body>
+</html>
