@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>団体戦の時間 前回と今回｜第5回エリア対抗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "BIZ UDPGothic", -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: linear-gradient(135deg, #f8f9fc 0%, #e8eef9 100%); color: #1a1a2e; line-height: 1.6; padding: 16px; font-size: 16px; }
+.container { max-width: 480px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #4285F4 0%, #34A853 100%); color: #fff; padding: 22px 18px; border-radius: 14px; margin-bottom: 12px; text-align: center; }
+header h1 { font-size: 1.5em; }
+header p { font-size: .9em; opacity: .95; margin-top: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.tile { background: #fff; border-radius: 12px; padding: 10px 4px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-bottom: 5px solid #9aa0a6; }
+.tile.n { border-bottom-color: #34A853; } .tile.l { border-bottom-color: #FBBC04; }
+.tile .s { font-size: .8em; color: #555; }
+.tile .v { font-weight: 700; font-size: 1.5em; line-height: 1.2; }
+.tile .v small { font-size: .5em; }
+.tile .e { font-size: .78em; color: #3c4043; }
+.card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-top: 6px solid #4285F4; }
+.card.green { border-top-color: #34A853; } .card.yellow { border-top-color: #FBBC04; } .card.red { border-top-color: #EA4335; } .card.gray { border-top-color: #9aa0a6; }
+h2 { font-size: 1.1em; margin-bottom: 10px; color: #1967d2; }
+.green h2 { color: #1e8e3e; } .yellow h2 { color: #b06000; } .red h2 { color: #d93025; } .gray h2 { color: #3c4043; }
+/* 1日の帯 */
+.gl { margin-bottom: 10px; }
+.gt { display: flex; justify-content: space-between; font-size: .88em; margin-bottom: 2px; }
+.gt b { font-size: 1.05em; }
+.gl.n .gt b { color: #1e8e3e; } .gl.l .gt b { color: #b06000; } .gl.p .gt b { color: #3c4043; }
+.gb { display: flex; height: 26px; border-radius: 6px; overflow: hidden; }
+.sg { font-size: .72em; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-right: 1px solid #fff; color: #1a1a2e; }
+.sg.lg { background: #d2e3fc; } .sg.tm { background: #fde293; } .sg.brk { background: #e8eaed; } .sg.cer { background: #e9d7fe; } .sg.fr { background: #ceead6; font-weight: 700; }
+.ticks { position: relative; height: 18px; font-size: .7em; color: #5f6368; margin-top: 2px; }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ticks span:last-child { transform: translateX(-100%); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .78em; margin-top: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 3px; vertical-align: -1px; }
+ul.pt { margin: 10px 0 0 1.1em; font-size: .93em; }
+ul.pt li { margin: 2px 0; }
+/* 比べる表 */
+table { width: 100%; border-collapse: collapse; font-size: .9em; }
+.cmp th, .cmp td { padding: 6px 5px; border-bottom: 1px solid #e8eaed; text-align: left; vertical-align: top; }
+.cmp th { background: #f1f3f4; font-size: .9em; }
+.cmp td:first-child { font-weight: 700; white-space: nowrap; }
+.cmp .up { color: #1e8e3e; font-weight: 700; }
+/* 時間割 */
+.tt th { background: #f1f3f4; font-size: .85em; padding: 4px 6px; text-align: left; }
+.tt td { padding: 5px 6px; border-bottom: 2px solid #fff; }
+.tt td:first-child { font-weight: 700; white-space: nowrap; width: 3.4em; }
+.tt td:last-child { text-align: right; white-space: nowrap; width: 3.2em; color: #3c4043; }
+.tt tr.lg td { background: #e8f0fe; } .tt tr.tm td { background: #fef7e0; } .tt tr.brk td { background: #f1f3f4; }
+.tt tr.cer td { background: #f3e8fd; } .tt tr.fr td { background: #e6f4ea; font-weight: 700; } .tt tr.etc td { background: #fafafa; color: #5f6368; }
+.nt { display: block; font-size: .78em; color: #5f6368; }
+details { margin-top: 10px; background: #f8f9fa; border-radius: 10px; padding: 8px 12px; }
+summary { cursor: pointer; color: #1967d2; font-weight: 700; font-size: .93em; }
+details ul { margin: 6px 0 0 1.1em; font-size: .92em; }
+details li { margin: 3px 0; }
+details table { margin-top: 8px; }
+.warn { margin-top: 10px; background: #fce8e6; border-radius: 10px; padding: 8px 10px; font-size: .9em; }
+footer { text-align: center; font-size: .8em; color: #5f6368; margin: 6px 0 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>団体戦の時間 前回と今回</h1>
+  <p>第5回エリア対抗 1/22・時間割の比べ（12/10）</p>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="s">前回</div><div class="v">45<small>分</small></div><div class="e">フリー</div></div>
+  <div class="tile n"><div class="s">今回案</div><div class="v">60<small>分</small></div><div class="e">フリー</div></div>
+  <div class="tile l"><div class="s">押した時</div><div class="v">40<small>分</small></div><div class="e">フリー</div></div>
+</div>
+
+<div class="card">
+  <h2>🕘 1日の流れ（10:50〜16:00）</h2>
+  <div class="gl p"><div class="gt">前回（第4回）<b>フリー 45分</b></div><div class="gb"><div class="sg lg" style="width:29.03%">リ</div><div class="sg brk" style="width:9.68%"></div><div class="sg tm" style="width:16.13%">団体</div><div class="sg brk" style="width:4.84%"></div><div class="sg tm" style="width:16.13%">団体</div><div class="sg brk" style="width:4.84%"></div><div class="sg cer" style="width:4.84%"></div><div class="sg fr" style="width:14.52%">45</div></div></div><div class="gl n"><div class="gt">今回案（1巡22分）<b>フリー 60分</b></div><div class="gb"><div class="sg lg" style="width:19.35%">リ</div><div class="sg brk" style="width:6.45%"></div><div class="sg tm" style="width:13.98%">団体</div><div class="sg brk" style="width:1.61%"></div><div class="sg tm" style="width:13.98%">団体</div><div class="sg brk" style="width:1.61%"></div><div class="sg tm" style="width:13.98%">団体</div><div class="sg brk" style="width:4.84%"></div><div class="sg cer" style="width:4.84%"></div><div class="sg fr" style="width:19.35%">60</div></div></div><div class="gl l"><div class="gt">今回・押した時（1巡25分）<b>フリー 40分</b></div><div class="gb"><div class="sg lg" style="width:19.35%">リ</div><div class="sg brk" style="width:6.45%"></div><div class="sg tm" style="width:16.13%">団体</div><div class="sg brk" style="width:1.61%"></div><div class="sg tm" style="width:16.13%">団体</div><div class="sg brk" style="width:1.61%"></div><div class="sg tm" style="width:16.13%">団体</div><div class="sg brk" style="width:4.84%"></div><div class="sg cer" style="width:4.84%"></div><div class="sg fr" style="width:12.90%">40</div></div></div>
+  <div class="ticks"><span style="left:3.23%">11時</span><span style="left:22.58%">12時</span><span style="left:41.94%">13時</span><span style="left:61.29%">14時</span><span style="left:80.65%">15時</span><span style="left:100.00%">16時</span></div>
+  <div class="legend"><span><i style="background:#d2e3fc"></i>リーグ</span><span><i style="background:#fde293"></i>団体</span><span><i style="background:#e8eaed"></i>昼・集計・入れ替え</span><span><i style="background:#e9d7fe"></i>閉会式</span><span><i style="background:#ceead6"></i>フリー</span></div>
+  <ul class="pt">
+    <li>試合の合計は 190分 → 190分（同じ）</li>
+    <li>団体が2巡ふえる分＝リーグ2回へらす＋1部を15点に</li>
+    <li>押しても団体の終わりは 14:50（撤収16:00は守れる）</li>
+  </ul>
+</div>
+
+<div class="card yellow">
+  <h2>⏱️ 1試合の想定時間</h2>
+  <table class="cmp">
+    <tr><th></th><th>前回</th><th>今回案</th></tr>
+    <tr><td>リーグ</td><td>15分×6回</td><td>15分×4回</td></tr>
+    <tr><td>団体 1巡</td><td>25分×4巡</td><td class="up">約22分×6巡</td></tr>
+    <tr><td>団体の点数</td><td>1部21点<br>2・3部15点</td><td class="up">全コート15点</td></tr>
+    <tr><td>回戦の間</td><td>15分×1</td><td>5分×2</td></tr>
+    <tr><td>昼（整列込み）</td><td>30分</td><td>20分</td></tr>
+    <tr><td>1人の試合数</td><td>5試合</td><td>5試合</td></tr>
+  </table>
+  <ul class="pt">
+    <li>リーグは15点1セット・団体は2セット先取・3セット目5点（両方同じ）</li>
+  </ul>
+</div>
+
+<div class="card gray">
+  <h2>📋 前回（第4回）の時間割</h2>
+  <table class="tt"><tr><th>時刻</th><th>内容</th><th>分</th></tr>
+<tr class="lg"><td>10:50</td><td>リーグ 1回目<span class="nt">15点1セット</span></td><td>15</td></tr>
+<tr class="lg"><td>11:05</td><td>リーグ 2回目</td><td>15</td></tr>
+<tr class="lg"><td>11:20</td><td>リーグ 3回目</td><td>15</td></tr>
+<tr class="lg"><td>11:35</td><td>リーグ 4回目</td><td>15</td></tr>
+<tr class="lg"><td>11:50</td><td>リーグ 5回目</td><td>15</td></tr>
+<tr class="lg"><td>12:05</td><td>リーグ 6回目</td><td>15</td></tr>
+<tr class="brk"><td>12:20</td><td>昼休憩</td><td>25</td></tr>
+<tr class="brk"><td>12:45</td><td>整列</td><td>5</td></tr>
+<tr class="tm"><td>12:50</td><td>団体 予選 1巡目<span class="nt">1部21点・2-3部15点</span></td><td>25</td></tr>
+<tr class="tm"><td>13:15</td><td>団体 予選 2巡目</td><td>25</td></tr>
+<tr class="brk"><td>13:40</td><td>集計・決勝の組み合わせ</td><td>15</td></tr>
+<tr class="tm"><td>13:55</td><td>団体 決勝 1巡目</td><td>25</td></tr>
+<tr class="tm"><td>14:20</td><td>団体 決勝 2巡目</td><td>25</td></tr>
+<tr class="brk"><td>14:45</td><td>集計</td><td>15</td></tr>
+<tr class="cer"><td>15:00</td><td>閉会式・表彰・写真</td><td>15</td></tr>
+<tr class="fr"><td>15:15</td><td>フリー</td><td>45</td></tr>
+<tr class="etc"><td>16:00</td><td>撤去 → 16:10 完全撤収</td><td></td></tr>
+</table>
+  <ul class="pt"><li>第5回の元の案も同じ時刻</li></ul>
+</div>
+
+<div class="card green">
+  <h2>📋 今回案の時間割（1巡 約22分）</h2>
+  <table class="tt"><tr><th>時刻</th><th>内容</th><th>分</th></tr>
+<tr class="lg"><td>10:50</td><td>リーグ 1回目<span class="nt">15点1セット</span></td><td>15</td></tr>
+<tr class="lg"><td>11:05</td><td>リーグ 2回目</td><td>15</td></tr>
+<tr class="lg"><td>11:20</td><td>リーグ 3回目</td><td>15</td></tr>
+<tr class="lg"><td>11:35</td><td>リーグ 4回目</td><td>15</td></tr>
+<tr class="brk"><td>11:50</td><td>昼休憩</td><td>15</td></tr>
+<tr class="brk"><td>12:05</td><td>整列</td><td>5</td></tr>
+<tr class="tm"><td>12:10</td><td>団体 1回戦 1巡目<span class="nt">全コート15点</span></td><td>約22</td></tr>
+<tr class="tm"><td>12:32</td><td>団体 1回戦 2巡目</td><td>約22</td></tr>
+<tr class="brk"><td>12:53</td><td>入れ替え</td><td>5</td></tr>
+<tr class="tm"><td>12:58</td><td>団体 2回戦 1巡目</td><td>約22</td></tr>
+<tr class="tm"><td>13:20</td><td>団体 2回戦 2巡目</td><td>約22</td></tr>
+<tr class="brk"><td>13:42</td><td>入れ替え</td><td>5</td></tr>
+<tr class="tm"><td>13:47</td><td>団体 3回戦（本命ペア） 1巡目</td><td>約22</td></tr>
+<tr class="tm"><td>14:08</td><td>団体 3回戦（本命ペア） 2巡目</td><td>約22</td></tr>
+<tr class="brk"><td>14:30</td><td>集計</td><td>15</td></tr>
+<tr class="cer"><td>14:45</td><td>閉会式・表彰・写真</td><td>15</td></tr>
+<tr class="fr"><td>15:00</td><td>フリー</td><td>60</td></tr>
+<tr class="etc"><td>16:00</td><td>撤去 → 16:10 完全撤収</td><td></td></tr>
+</table>
+  <ul class="pt"><li>1巡目10面・2巡目8面（前回と同じ回し方）</li></ul>
+</div>
+
+<div class="card red">
+  <h2>⚠️ 1巡25分かかったら</h2>
+  <ul class="pt" style="margin-top:0">
+    <li>前回と同じ25分の枠で計算</li>
+    <li>団体の終わり 14:30 → 14:50（+20分）</li>
+    <li>フリー 40分（前回より5分 少ない）</li>
+  </ul>
+  <details><summary>くわしく ▸ 時間割</summary>
+  <table class="tt"><tr><th>時刻</th><th>内容</th><th>分</th></tr>
+<tr class="lg"><td>10:50</td><td>リーグ 1回目<span class="nt">15点1セット</span></td><td>15</td></tr>
+<tr class="lg"><td>11:05</td><td>リーグ 2回目</td><td>15</td></tr>
+<tr class="lg"><td>11:20</td><td>リーグ 3回目</td><td>15</td></tr>
+<tr class="lg"><td>11:35</td><td>リーグ 4回目</td><td>15</td></tr>
+<tr class="brk"><td>11:50</td><td>昼休憩</td><td>15</td></tr>
+<tr class="brk"><td>12:05</td><td>整列</td><td>5</td></tr>
+<tr class="tm"><td>12:10</td><td>団体 1回戦 1巡目<span class="nt">全コート15点</span></td><td>25</td></tr>
+<tr class="tm"><td>12:35</td><td>団体 1回戦 2巡目</td><td>25</td></tr>
+<tr class="brk"><td>13:00</td><td>入れ替え</td><td>5</td></tr>
+<tr class="tm"><td>13:05</td><td>団体 2回戦 1巡目</td><td>25</td></tr>
+<tr class="tm"><td>13:30</td><td>団体 2回戦 2巡目</td><td>25</td></tr>
+<tr class="brk"><td>13:55</td><td>入れ替え</td><td>5</td></tr>
+<tr class="tm"><td>14:00</td><td>団体 3回戦（本命ペア） 1巡目</td><td>25</td></tr>
+<tr class="tm"><td>14:25</td><td>団体 3回戦（本命ペア） 2巡目</td><td>25</td></tr>
+<tr class="brk"><td>14:50</td><td>集計</td><td>15</td></tr>
+<tr class="cer"><td>15:05</td><td>閉会式・表彰・写真</td><td>15</td></tr>
+<tr class="fr"><td>15:20</td><td>フリー</td><td>40</td></tr>
+<tr class="etc"><td>16:00</td><td>撤去 → 16:10 完全撤収</td><td></td></tr>
+</table>
+  </details>
+</div>
+
+<div class="card gray">
+  <h2>🧮 約22分の出し方</h2>
+  <ul class="pt" style="margin-top:0">
+    <li>第4回の実際の点数から計算（目安）</li>
+    <li>1部21点→15点で、一番長い試合が短くなる</li>
+  </ul>
+  <details><summary>くわしく ▸ 計算</summary>
+  <ul>
+    <li>第4回の対戦表の点数（リーグ48試合・団体1部8試合・団体2〜3部24試合）</li>
+    <li>1試合の合計点の最大＝リーグ29点／団体1部（21点）80点／団体2〜3部（15点）65点</li>
+    <li>平均＝24.8点／72.4点／52.9点</li>
+    <li>3セット目まで行った試合＝1部 8試合中1・2〜3部 24試合中6</li>
+    <li>前回の枠：リーグ15分＝最大29点、団体1巡25分＝1部の最大80点（各巡の最後は1部が残る）</li>
+    <li>この2つから：1点あたり約11.8秒＋入れ替えなどの固定分 約9.3分</li>
+    <li>全コート15点 → 一番長い試合は最大65点 → 1巡 約22.1分（点数に比例だけなら約20.3分）</li>
+    <li>今回案は14:30終了から逆算して1巡 約21.7分</li>
+  </ul>
+  </details>
+  <div class="warn">前回、25分の枠どおりに回ったかの記録はない（前回の写真の撮影時刻で確かめられる）</div>
+</div>
+
+<footer>12/10 作成・数字は計算で出した目安<br>質問は運営LINEへ</footer>
+</div>
+</body>
+</html>
