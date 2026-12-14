@@ -1,0 +1,207 @@
+<!doctype html><html lang="ja"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>フリマの閲覧・いいね 週ごと</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--m1:#c6dcf5;--m2:#8bb8ec;--m3:#3f86d9;--m4:#1d5aa3;--bg:#f4f2ef;--card:#fcfcfb;--ink:#0b0b0b;--sub:#52514e;--line:#e2ded8;--grid:#ebe8e3;--accent:#2a8c86;--up:#1a7f4b;--down:#b5492d;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121211;--card:#1a1a19;--ink:#f0efec;--sub:#c3c2b7;--line:#33322f;--grid:#2a2927;--accent:#4fb3ac;--up:#5cc28a;--down:#e88a73;--m1:#2b4a70;--m2:#3c6fae;--m3:#5f9be6;--m4:#a9cdf7;--s1:#3987e5;--s2:#d95926;--s3:#199e70}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121211;--card:#1a1a19;--ink:#f0efec;--sub:#c3c2b7;--line:#33322f;--grid:#2a2927;--accent:#4fb3ac;--up:#5cc28a;--down:#e88a73;--m1:#2b4a70;--m2:#3c6fae;--m3:#5f9be6;--m4:#a9cdf7;--s1:#3987e5;--s2:#d95926;--s3:#199e70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:22px;margin:0 0 4px}
+.meta{color:var(--sub);font-size:13px}
+h2{font-size:17px;margin:30px 0 4px}
+.lead{color:var(--sub);font-size:13px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .pf{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tile .big{font-size:26px;font-weight:700;line-height:1.2;margin-top:2px}
+.tile .small{font-size:13px;color:var(--sub)}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chart{position:relative;height:300px}
+.chart.tall{height:560px}.chart.mid{height:420px}.chart.low{height:230px}
+.bn{font-size:12px;color:var(--sub);margin-top:6px}.bm{color:var(--down);font-weight:700}
+details{margin:6px 0}summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;padding:4px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.ctl .lab{font-size:12px;color:var(--sub)}
+.charts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.charts2>.card{min-width:0}
+.ct{font-weight:700;font-size:14px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:600}
+tr.pfrow td{background:var(--bg);font-weight:700;text-align:left}
+.tw{overflow-x:auto}
+.note{font-size:13px;color:var(--sub)}
+.note li{margin:2px 0}
+.part{font-size:11px;color:var(--sub)}
+@media (max-width:640px){.tiles,.charts2{grid-template-columns:1fr}.chart{height:260px}}
+</style></head><body><div class="wrap">
+<h1>📊 フリマの閲覧・いいね（週ごと）</h1>
+<div class="meta" id="meta"></div>
+
+<h2 id="tileTitle"></h2>
+<p class="lead">（ ）は前の月との比べ。日数がそろっていない月は「1日あたり」で比べている。</p>
+<div class="tiles" id="tiles"></div>
+
+<h2>📈 週ごとの比べ（月曜はじまり）</h2>
+<p class="lead">1週＝月曜〜日曜。7日そろっていない週（記録の端）は「途中」＝白ぬきの点。途中の週と比べる時は「1日あたり」に切り替える。</p>
+<div class="ctl"><span class="lab">数字</span><div class="seg" id="mode"><button data-v="sum" class="on">週の合計</button><button data-v="day">1日あたり</button></div></div>
+<div class="ctl"><span class="lab">新しい出品の初日の分</span><div class="seg" id="nidSel"><button data-v="in" class="on">入れる（月の数字と同じ数え方）</button><button data-v="ex">入れない</button></div></div>
+<div class="card"><div class="ct">👀 閲覧</div><div class="chart"><canvas id="cV"></canvas></div></div>
+<div class="card"><div class="ct">❤️ いいね</div><div class="chart"><canvas id="cL"></canvas></div><div class="bn" id="burstNote"></div></div>
+<div class="charts2">
+<div class="card" id="soldCard"><div class="ct">🛒 売れた件数（取引の件数・週の合計）</div><div class="chart"><canvas id="cS"></canvas></div></div>
+<div class="card"><div class="ct">💗 いいね÷閲覧（いいねされやすさ）</div><div class="chart"><canvas id="cR"></canvas></div></div>
+</div>
+<div class="card"><div class="ct">📦 公開中の出品（週の平均）</div><div class="chart low"><canvas id="cN"></canvas></div></div>
+<details><summary>📋 表で見る（週ごと）</summary><div class="card tw"><table id="tWk"></table></div></details>
+<details><summary>📋 表で見る（月ごと）</summary><div class="card tw"><table id="tMon"></table></div></details>
+
+<h2>🏸 商品ごとの月別</h2>
+<p class="lead">本数違い（1本・5本・10本）はまとめて数えている。「お試し4球」は単品4球のセット。色が濃いほど新しい月。日数がそろっていない月（途中）があるので「1日あたり」で比べている。商品ごとは週に分けると数が小さすぎる（1商品のいいねは週に0〜数件）ので月ごとのまま。</p>
+<div class="ctl"><span class="lab">売り場</span><div class="seg" id="pfSel"></div></div>
+<div class="ctl"><span class="lab">見る数字</span><div class="seg" id="metSel"><button data-v="v" class="on">閲覧（1日あたり）</button><button data-v="l">いいね（1日あたり）</button><button data-v="r">いいね÷閲覧</button></div></div>
+<div class="ctl"><span class="lab">一斉いいねの日のいいね</span><div class="seg" id="bxSel"><button data-v="in" class="on">入れる</button><button data-v="ex">除く</button></div></div>
+<div class="card"><div class="ct" id="prodTitle"></div><div class="chart tall"><canvas id="cP"></canvas></div></div>
+<h2>↕️ 前の月から伸びた商品・落ちた商品</h2>
+<p class="lead">1日あたりの閲覧の増え減り。右に伸びた＝前の月より見られた。売り場は上で選んだもの。</p>
+<div class="seg" id="pairSel"></div>
+<div class="card"><div class="chart mid"><canvas id="cD"></canvas></div></div>
+<details><summary>📋 表で見る（月別の閲覧 / いいね・合計）</summary><div class="card tw"><table id="tProd"></table></div></details>
+
+<h2>⚠️ 一斉いいねの日</h2>
+<p class="lead" id="burstLead"></p>
+<div class="card tw"><table id="tBurst"></table></div>
+
+<h2>📝 数字の見方</h2>
+<div class="card note"><ul>
+<li>元データ＝月末集計「各フリマ分析日次」タブ（毎日23:50に自動で集めている・出品ごとの累計）。売れた件数だけ「フリマ3社_売上」タブ。</li>
+<li>サイトの閲覧・いいねは出品ごとの<b>累計</b>なので、同じ出品の前の記録との差を「増えた分」として足している。再出品で新しい出品になった時はその日の数をそのまま足す（＝新しい出品の初日の分）。</li>
+<li>週＝月曜〜日曜。週と月の数え方は同じ＝週を全部足すと月を全部足した数と合う（作る時に検算している）。</li>
+<li>「新しい出品の初日の分」を「入れない」にすると、同じ出品の前の記録との差だけを数える（再出品した日の分が抜けるので少なく出る。月の数字とは合わなくなる）。</li>
+<li>最初の日（<span id="firstd"></span>）は過去の累計しか分からないので入れていない＝8月は8/10から。</li>
+<li>記録がない日の分は、次に記録した日にまとめて入る（週・月をまたぐ時は次の週・月に入る）。</li>
+<li>「途中」＝記録の端で7日（月は1か月）そろっていない週・月。「1日あたり」＝合計÷その週・月の日数（記録のない日も含めた暦の日数）。</li>
+<li><b>一斉いいねの日</b>＝<span id="bdef"></span>。一部メンバーによるものと見なす。数字は消さずに残し、▲と「うち一斉」で分かるようにしている。</li>
+<li>売れた件数＝「フリマ3社_売上」の売上の行（キャンセルを除く）を売れた日で数えた<b>取引の件数</b>（5本セットも1件・本数ではない）。</li>
+<li>閲覧数にはメンバー自身が見た分も混ざる。</li>
+</ul></div>
+</div>
+<script>
+const D={"months": ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "monthly": {"2026-08": {"メルカリ": {"v": 581, "l": 29, "rec": 7, "cal": 22, "avg": 13.0, "from_": "2026-08-10", "to": "2026-08-31"}, "Yahoo!フリマ": {"v": 417, "l": 14, "rec": 18, "cal": 22, "avg": 9.1, "from_": "2026-08-10", "to": "2026-08-31"}, "ラクマ": {"v": 435, "l": 8, "rec": 18, "cal": 22, "avg": 4.9, "from_": "2026-08-10", "to": "2026-08-31"}}, "2026-09": {"メルカリ": {"v": 2312, "l": 83, "rec": 26, "cal": 30, "avg": 13.2, "from_": "2026-09-01", "to": "2026-09-30"}, "Yahoo!フリマ": {"v": 1145, "l": 46, "rec": 28, "cal": 30, "avg": 13.9, "from_": "2026-09-01", "to": "2026-09-30"}, "ラクマ": {"v": 580, "l": 15, "rec": 28, "cal": 30, "avg": 12.8, "from_": "2026-09-01", "to": "2026-09-30"}}, "2026-10": {"メルカリ": {"v": 4328, "l": 200, "rec": 30, "cal": 31, "avg": 19.7, "from_": "2026-10-01", "to": "2026-10-31"}, "Yahoo!フリマ": {"v": 1744, "l": 55, "rec": 30, "cal": 31, "avg": 21.6, "from_": "2026-10-01", "to": "2026-10-31"}, "ラクマ": {"v": 1423, "l": 1, "rec": 29, "cal": 31, "avg": 19.9, "from_": "2026-10-01", "to": "2026-10-31"}}, "2026-11": {"メルカリ": {"v": 4383, "l": 146, "rec": 29, "cal": 30, "avg": 24.9, "from_": "2026-11-01", "to": "2026-11-30"}, "Yahoo!フリマ": {"v": 1876, "l": 21, "rec": 29, "cal": 30, "avg": 25.0, "from_": "2026-11-01", "to": "2026-11-30"}, "ラクマ": {"v": 2921, "l": 25, "rec": 28, "cal": 30, "avg": 25.0, "from_": "2026-11-01", "to": "2026-11-30"}}, "2026-12": {"メルカリ": {"v": 1644, "l": 45, "rec": 13, "cal": 13, "avg": 25.1, "from_": "2026-12-01", "to": "2026-12-13"}, "Yahoo!フリマ": {"v": 897, "l": 7, "rec": 13, "cal": 13, "avg": 25.0, "from_": "2026-12-01", "to": "2026-12-13"}, "ラクマ": {"v": 954, "l": 0, "rec": 13, "cal": 13, "avg": 25.0, "from_": "2026-12-01", "to": "2026-12-13"}}}, "mprod": {"2026-08": {"DR-10": {"メルカリ": [146, 8], "Yahoo!フリマ": [63, 3], "ラクマ": [85, 0]}, "DR-10 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "DR-12": {"メルカリ": [136, 6], "Yahoo!フリマ": [77, 2], "ラクマ": [13, 2]}, "DR-12 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "DR-14": {"メルカリ": [177, 7], "Yahoo!フリマ": [140, 6], "ラクマ": [308, 4]}, "DR-14 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "DR-15": {"メルカリ": [26, 3], "Yahoo!フリマ": [40, 0], "ラクマ": [6, 1]}, "DR-15 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "金標401": {"メルカリ": [96, 5], "Yahoo!フリマ": [42, 1], "ラクマ": [23, 1]}, "金標401 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "YONEX箱": {"メルカリ": [0, 0], "Yahoo!フリマ": [55, 2], "ラクマ": [0, 0]}, "お試しセット": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}}, "2026-09": {"DR-10": {"メルカリ": [386, 20], "Yahoo!フリマ": [206, 11], "ラクマ": [105, 5]}, "DR-10 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "DR-12": {"メルカリ": [404, 15], "Yahoo!フリマ": [184, 11], "ラクマ": [144, 2]}, "DR-12 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "DR-14": {"メルカリ": [640, 20], "Yahoo!フリマ": [372, 14], "ラクマ": [155, 2]}, "DR-14 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "DR-15": {"メルカリ": [406, 13], "Yahoo!フリマ": [198, 7], "ラクマ": [93, 3]}, "DR-15 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "金標401": {"メルカリ": [203, 5], "Yahoo!フリマ": [38, 1], "ラクマ": [34, 1]}, "金標401 お試し4球": {"メルカリ": [0, 0], "Yahoo!フリマ": [0, 0], "ラクマ": [0, 0]}, "YONEX箱": {"メルカリ": [0, 0], "Yahoo!フリマ": [62, 2], "ラクマ": [0, 0]}, "お試しセット": {"メルカリ": [273, 10], "Yahoo!フリマ": [85, 0], "ラクマ": [49, 2]}}, "2026-10": {"DR-10": {"メルカリ": [527, 31], "Yahoo!フリマ": [244, 9], "ラクマ": [230, 0]}, "DR-10 お試し4球": {"メルカリ": [180, 10], "Yahoo!フリマ": [50, 2], "ラクマ": [45, 1]}, "DR-12": {"メルカリ": [533, 32], "Yahoo!フリマ": [212, 8], "ラクマ": [219, 0]}, "DR-12 お試し4球": {"メルカリ": [108, 5], "Yahoo!フリマ": [52, 1], "ラクマ": [36, 0]}, "DR-14": {"メルカリ": [743, 32], "Yahoo!フリマ": [328, 10], "ラクマ": [230, 0]}, "DR-14 お試し4球": {"メルカリ": [145, 8], "Yahoo!フリマ": [57, 2], "ラクマ": [35, 0]}, "DR-15": {"メルカリ": [527, 23], "Yahoo!フリマ": [166, 3], "ラクマ": [218, 0]}, "DR-15 お試し4球": {"メルカリ": [164, 7], "Yahoo!フリマ": [66, 3], "ラクマ": [38, 0]}, "金標401": {"メルカリ": [314, 13], "Yahoo!フリマ": [163, 8], "ラクマ": [147, 0]}, "金標401 お試し4球": {"メルカリ": [100, 6], "Yahoo!フリマ": [69, 1], "ラクマ": [32, 0]}, "YONEX箱": {"メルカリ": [548, 13], "Yahoo!フリマ": [191, 5], "ラクマ": [98, 0]}, "お試しセット": {"メルカリ": [439, 20], "Yahoo!フリマ": [146, 3], "ラクマ": [95, 0]}}, "2026-11": {"DR-10": {"メルカリ": [459, 19], "Yahoo!フリマ": [233, 7], "ラクマ": [222, 2]}, "DR-10 お試し4球": {"メルカリ": [214, 10], "Yahoo!フリマ": [83, 5], "ラクマ": [61, 1]}, "DR-12": {"メルカリ": [519, 17], "Yahoo!フリマ": [208, 1], "ラクマ": [180, 3]}, "DR-12 お試し4球": {"メルカリ": [147, 4], "Yahoo!フリマ": [63, 1], "ラクマ": [43, 1]}, "DR-14": {"メルカリ": [545, 21], "Yahoo!フリマ": [265, 1], "ラクマ": [276, 4]}, "DR-14 お試し4球": {"メルカリ": [154, 6], "Yahoo!フリマ": [47, 0], "ラクマ": [46, 0]}, "DR-15": {"メルカリ": [483, 15], "Yahoo!フリマ": [214, 0], "ラクマ": [194, 3]}, "DR-15 お試し4球": {"メルカリ": [197, 7], "Yahoo!フリマ": [61, 1], "ラクマ": [50, 1]}, "金標401": {"メルカリ": [508, 17], "Yahoo!フリマ": [264, 2], "ラクマ": [198, 3]}, "金標401 お試し4球": {"メルカリ": [197, 7], "Yahoo!フリマ": [49, 0], "ラクマ": [43, 1]}, "YONEX箱": {"メルカリ": [750, 14], "Yahoo!フリマ": [240, 1], "ラクマ": [1420, 4]}, "お試しセット": {"メルカリ": [210, 9], "Yahoo!フリマ": [149, 2], "ラクマ": [188, 2]}}, "2026-12": {"DR-10": {"メルカリ": [209, 5], "Yahoo!フリマ": [137, 1], "ラクマ": [50, 0]}, "DR-10 お試し4球": {"メルカリ": [76, 4], "Yahoo!フリマ": [39, 0], "ラクマ": [10, 0]}, "DR-12": {"メルカリ": [192, 5], "Yahoo!フリマ": [106, 1], "ラクマ": [60, 0]}, "DR-12 お試し4球": {"メルカリ": [58, 1], "Yahoo!フリマ": [22, 1], "ラクマ": [16, 0]}, "DR-14": {"メルカリ": [247, 6], "Yahoo!フリマ": [136, 0], "ラクマ": [98, 0]}, "DR-14 お試し4球": {"メルカリ": [66, 2], "Yahoo!フリマ": [28, 0], "ラクマ": [17, 0]}, "DR-15": {"メルカリ": [203, 6], "Yahoo!フリマ": [107, 0], "ラクマ": [68, 0]}, "DR-15 お試し4球": {"メルカリ": [83, 1], "Yahoo!フリマ": [16, 0], "ラクマ": [15, 0]}, "金標401": {"メルカリ": [216, 6], "Yahoo!フリマ": [137, 2], "ラクマ": [89, 0]}, "金標401 お試し4球": {"メルカリ": [73, 2], "Yahoo!フリマ": [15, 0], "ラクマ": [17, 0]}, "YONEX箱": {"メルカリ": [169, 3], "Yahoo!フリマ": [99, 0], "ラクマ": [463, 0]}, "お試しセット": {"メルカリ": [52, 4], "Yahoo!フリマ": [55, 2], "ラクマ": [51, 0]}}}, "groups": ["DR-10", "DR-10 お試し4球", "DR-12", "DR-12 お試し4球", "DR-14", "DR-14 お試し4球", "DR-15", "DR-15 お試し4球", "金標401", "金標401 お試し4球", "YONEX箱", "お試しセット"], "target": "2026-12", "first": "2026-08-09", "lastd": "2026-12-13", "weeks": ["2026-08-10", "2026-08-17", "2026-08-24", "2026-08-31", "2026-09-07", "2026-09-14", "2026-09-21", "2026-09-28", "2026-10-05", "2026-10-12", "2026-10-19", "2026-10-26", "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"], "weekly": {"2026-08-10": {"メルカリ": {"v": 323, "l": 14, "lb": 0, "nv": 142, "nl": 7, "nlb": 0, "bd": [], "rec": 5, "cal": 7, "avg": 13.0, "from_": "2026-08-10", "to": "2026-08-16", "sold": 3}, "Yahoo!フリマ": {"v": 194, "l": 7, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 9.0, "from_": "2026-08-10", "to": "2026-08-16", "sold": 0}, "ラクマ": {"v": 342, "l": 8, "lb": 0, "nv": 278, "nl": 3, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 4.8, "from_": "2026-08-10", "to": "2026-08-16", "sold": 1}}, "2026-08-17": {"メルカリ": {"v": 232, "l": 11, "lb": 0, "nv": 32, "nl": 1, "nlb": 0, "bd": [], "rec": 1, "cal": 7, "avg": 13.0, "from_": "2026-08-17", "to": "2026-08-23", "sold": 1}, "Yahoo!フリマ": {"v": 84, "l": 2, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 5, "cal": 7, "avg": 9.0, "from_": "2026-08-17", "to": "2026-08-23", "sold": 0}, "ラクマ": {"v": 41, "l": 0, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 5, "cal": 7, "avg": 5.0, "from_": "2026-08-17", "to": "2026-08-23", "sold": 0}}, "2026-08-24": {"メルカリ": {"v": 26, "l": 4, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 1, "cal": 7, "avg": 13.0, "from_": "2026-08-24", "to": "2026-08-30", "sold": 0}, "Yahoo!フリマ": {"v": 108, "l": 5, "lb": 0, "nv": 7, "nl": 0, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 9.0, "from_": "2026-08-24", "to": "2026-08-30", "sold": 1}, "ラクマ": {"v": 48, "l": 0, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 5.0, "from_": "2026-08-24", "to": "2026-08-30", "sold": 0}}, "2026-08-31": {"メルカリ": {"v": 338, "l": 19, "lb": 0, "nv": 160, "nl": 10, "nlb": 0, "bd": [], "rec": 2, "cal": 7, "avg": 14.0, "from_": "2026-08-31", "to": "2026-09-06", "sold": 1}, "Yahoo!フリマ": {"v": 340, "l": 27, "lb": 18, "nv": 68, "nl": 0, "nlb": 0, "bd": ["2026-09-03"], "rec": 5, "cal": 7, "avg": 13.2, "from_": "2026-08-31", "to": "2026-09-06", "sold": 1}, "ラクマ": {"v": 109, "l": 12, "lb": 12, "nv": 55, "nl": 0, "nlb": 0, "bd": ["2026-09-06"], "rec": 5, "cal": 7, "avg": 10.0, "from_": "2026-08-31", "to": "2026-09-06", "sold": 0}}, "2026-09-07": {"メルカリ": {"v": 434, "l": 16, "lb": 0, "nv": 102, "nl": 8, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 14.0, "from_": "2026-09-07", "to": "2026-09-13", "sold": 1}, "Yahoo!フリマ": {"v": 245, "l": 6, "lb": 0, "nv": 12, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 14.9, "from_": "2026-09-07", "to": "2026-09-13", "sold": 0}, "ラクマ": {"v": 187, "l": 2, "lb": 0, "nv": 7, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 14.0, "from_": "2026-09-07", "to": "2026-09-13", "sold": 1}}, "2026-09-14": {"メルカリ": {"v": 787, "l": 10, "lb": 0, "nv": 114, "nl": 2, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 13.3, "from_": "2026-09-14", "to": "2026-09-20", "sold": 2}, "Yahoo!フリマ": {"v": 238, "l": 4, "lb": 0, "nv": 12, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 14.1, "from_": "2026-09-14", "to": "2026-09-20", "sold": 1}, "ラクマ": {"v": 84, "l": 1, "lb": 0, "nv": 4, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 13.1, "from_": "2026-09-14", "to": "2026-09-20", "sold": 0}}, "2026-09-21": {"メルカリ": {"v": 603, "l": 25, "lb": 16, "nv": 144, "nl": 1, "nlb": 0, "bd": ["2026-09-22"], "rec": 7, "cal": 7, "avg": 12.3, "from_": "2026-09-21", "to": "2026-09-27", "sold": 2}, "Yahoo!フリマ": {"v": 260, "l": 7, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 13.0, "from_": "2026-09-21", "to": "2026-09-27", "sold": 0}, "ラクマ": {"v": 140, "l": 0, "lb": 0, "nv": 48, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 12.0, "from_": "2026-09-21", "to": "2026-09-27", "sold": 0}}, "2026-09-28": {"メルカリ": {"v": 547, "l": 21, "lb": 12, "nv": 114, "nl": 3, "nlb": 1, "bd": ["2026-09-29"], "rec": 7, "cal": 7, "avg": 13.0, "from_": "2026-09-28", "to": "2026-10-04", "sold": 1}, "Yahoo!フリマ": {"v": 189, "l": 7, "lb": 0, "nv": 20, "nl": 1, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 13.7, "from_": "2026-09-28", "to": "2026-10-04", "sold": 1}, "ラクマ": {"v": 129, "l": 0, "lb": 0, "nv": 5, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 12.9, "from_": "2026-09-28", "to": "2026-10-04", "sold": 0}}, "2026-10-05": {"メルカリ": {"v": 784, "l": 37, "lb": 0, "nv": 274, "nl": 20, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 14.3, "from_": "2026-10-05", "to": "2026-10-11", "sold": 2}, "Yahoo!フリマ": {"v": 371, "l": 6, "lb": 0, "nv": 90, "nl": 2, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 19.7, "from_": "2026-10-05", "to": "2026-10-11", "sold": 1}, "ラクマ": {"v": 237, "l": 0, "lb": 0, "nv": 111, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 13.3, "from_": "2026-10-05", "to": "2026-10-11", "sold": 0}}, "2026-10-12": {"メルカリ": {"v": 1240, "l": 82, "lb": 25, "nv": 483, "nl": 20, "nlb": 0, "bd": ["2026-10-14"], "rec": 7, "cal": 7, "avg": 20.9, "from_": "2026-10-12", "to": "2026-10-18", "sold": 2}, "Yahoo!フリマ": {"v": 495, "l": 8, "lb": 0, "nv": 46, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 22.3, "from_": "2026-10-12", "to": "2026-10-18", "sold": 1}, "ラクマ": {"v": 403, "l": 0, "lb": 0, "nv": 105, "nl": 0, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 21.3, "from_": "2026-10-12", "to": "2026-10-18", "sold": 0}}, "2026-10-19": {"メルカリ": {"v": 1036, "l": 43, "lb": 0, "nv": 338, "nl": 3, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 24.3, "from_": "2026-10-19", "to": "2026-10-25", "sold": 3}, "Yahoo!フリマ": {"v": 466, "l": 8, "lb": 0, "nv": 30, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 24.9, "from_": "2026-10-19", "to": "2026-10-25", "sold": 2}, "ラクマ": {"v": 363, "l": 0, "lb": 0, "nv": 111, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-10-19", "to": "2026-10-25", "sold": 0}}, "2026-10-26": {"メルカリ": {"v": 972, "l": 40, "lb": 0, "nv": 357, "nl": 7, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 24.5, "from_": "2026-10-26", "to": "2026-11-01", "sold": 3}, "Yahoo!フリマ": {"v": 358, "l": 28, "lb": 25, "nv": 8, "nl": 1, "nlb": 1, "bd": ["2026-10-30"], "rec": 6, "cal": 7, "avg": 24.8, "from_": "2026-10-26", "to": "2026-11-01", "sold": 2}, "ラクマ": {"v": 398, "l": 1, "lb": 0, "nv": 106, "nl": 1, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 25.8, "from_": "2026-10-26", "to": "2026-11-01", "sold": 0}}, "2026-11-02": {"メルカリ": {"v": 860, "l": 31, "lb": 0, "nv": 316, "nl": 4, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 24.6, "from_": "2026-11-02", "to": "2026-11-08", "sold": 1}, "Yahoo!フリマ": {"v": 433, "l": 5, "lb": 0, "nv": 85, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-02", "to": "2026-11-08", "sold": 0}, "ラクマ": {"v": 456, "l": 0, "lb": 0, "nv": 101, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-02", "to": "2026-11-08", "sold": 0}}, "2026-11-09": {"メルカリ": {"v": 1323, "l": 53, "lb": 48, "nv": 435, "nl": 6, "nlb": 6, "bd": ["2026-11-15"], "rec": 6, "cal": 7, "avg": 25.2, "from_": "2026-11-09", "to": "2026-11-15", "sold": 1}, "Yahoo!フリマ": {"v": 515, "l": 3, "lb": 0, "nv": 38, "nl": 0, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 25.0, "from_": "2026-11-09", "to": "2026-11-15", "sold": 0}, "ラクマ": {"v": 434, "l": 22, "lb": 22, "nv": 172, "nl": 0, "nlb": 0, "bd": ["2026-11-11"], "rec": 6, "cal": 7, "avg": 25.0, "from_": "2026-11-09", "to": "2026-11-15", "sold": 0}}, "2026-11-16": {"メルカリ": {"v": 1039, "l": 8, "lb": 0, "nv": 425, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 24.7, "from_": "2026-11-16", "to": "2026-11-22", "sold": 1}, "Yahoo!フリマ": {"v": 501, "l": 6, "lb": 0, "nv": 57, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-16", "to": "2026-11-22", "sold": 3}, "ラクマ": {"v": 1064, "l": 0, "lb": 0, "nv": 133, "nl": 0, "nlb": 0, "bd": [], "rec": 6, "cal": 7, "avg": 25.0, "from_": "2026-11-16", "to": "2026-11-22", "sold": 0}}, "2026-11-23": {"メルカリ": {"v": 892, "l": 35, "lb": 23, "nv": 260, "nl": 6, "nlb": 0, "bd": ["2026-11-25"], "rec": 7, "cal": 7, "avg": 25.3, "from_": "2026-11-23", "to": "2026-11-29", "sold": 1}, "Yahoo!フリマ": {"v": 345, "l": 6, "lb": 0, "nv": 11, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-23", "to": "2026-11-29", "sold": 0}, "ラクマ": {"v": 832, "l": 1, "lb": 0, "nv": 105, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-23", "to": "2026-11-29", "sold": 0}}, "2026-11-30": {"メルカリ": {"v": 866, "l": 19, "lb": 0, "nv": 278, "nl": 1, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 24.9, "from_": "2026-11-30", "to": "2026-12-06", "sold": 1}, "Yahoo!フリマ": {"v": 278, "l": 5, "lb": 0, "nv": 0, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-30", "to": "2026-12-06", "sold": 0}, "ラクマ": {"v": 512, "l": 2, "lb": 0, "nv": 99, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-11-30", "to": "2026-12-06", "sold": 0}}, "2026-12-07": {"メルカリ": {"v": 946, "l": 35, "lb": 26, "nv": 281, "nl": 1, "nlb": 0, "bd": ["2026-12-13"], "rec": 7, "cal": 7, "avg": 25.3, "from_": "2026-12-07", "to": "2026-12-13", "sold": 0}, "Yahoo!フリマ": {"v": 659, "l": 3, "lb": 0, "nv": 160, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-12-07", "to": "2026-12-13", "sold": 0}, "ラクマ": {"v": 534, "l": 0, "lb": 0, "nv": 110, "nl": 0, "nlb": 0, "bd": [], "rec": 7, "cal": 7, "avg": 25.0, "from_": "2026-12-07", "to": "2026-12-13", "sold": 0}}}, "burst": [{"d": "2026-09-03", "p": "Yahoo!フリマ", "n": 14, "hit": 14, "l": 18, "w": "2026-08-31"}, {"d": "2026-09-06", "p": "ラクマ", "n": 14, "hit": 12, "l": 12, "w": "2026-08-31"}, {"d": "2026-09-22", "p": "メルカリ", "n": 13, "hit": 12, "l": 16, "w": "2026-09-21"}, {"d": "2026-09-29", "p": "メルカリ", "n": 12, "hit": 10, "l": 12, "w": "2026-09-28"}, {"d": "2026-10-14", "p": "メルカリ", "n": 20, "hit": 19, "l": 25, "w": "2026-10-12"}, {"d": "2026-10-30", "p": "Yahoo!フリマ", "n": 24, "hit": 23, "l": 25, "w": "2026-10-26"}, {"d": "2026-11-11", "p": "ラクマ", "n": 22, "hit": 22, "l": 22, "w": "2026-11-09"}, {"d": "2026-11-15", "p": "メルカリ", "n": 22, "hit": 19, "l": 48, "w": "2026-11-09"}, {"d": "2026-11-25", "p": "メルカリ", "n": 22, "hit": 21, "l": 23, "w": "2026-11-23"}, {"d": "2026-12-13", "p": "メルカリ", "n": 25, "hit": 24, "l": 26, "w": "2026-12-07"}], "mburst": {"2026-08": {"DR-10": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-10 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-12": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-12 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-14": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-14 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-15": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-15 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "金標401": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "金標401 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "YONEX箱": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "お試しセット": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}}, "2026-09": {"DR-10": {"メルカリ": 3, "Yahoo!フリマ": 4, "ラクマ": 3}, "DR-10 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-12": {"メルカリ": 6, "Yahoo!フリマ": 4, "ラクマ": 2}, "DR-12 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-14": {"メルカリ": 7, "Yahoo!フリマ": 4, "ラクマ": 2}, "DR-14 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-15": {"メルカリ": 8, "Yahoo!フリマ": 3, "ラクマ": 3}, "DR-15 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "金標401": {"メルカリ": 2, "Yahoo!フリマ": 1, "ラクマ": 1}, "金標401 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "YONEX箱": {"メルカリ": 0, "Yahoo!フリマ": 2, "ラクマ": 0}, "お試しセット": {"メルカリ": 2, "Yahoo!フリマ": 0, "ラクマ": 1}}, "2026-10": {"DR-10": {"メルカリ": 3, "Yahoo!フリマ": 3, "ラクマ": 0}, "DR-10 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 1, "ラクマ": 0}, "DR-12": {"メルカリ": 3, "Yahoo!フリマ": 4, "ラクマ": 0}, "DR-12 お試し4球": {"メルカリ": 2, "Yahoo!フリマ": 1, "ラクマ": 0}, "DR-14": {"メルカリ": 3, "Yahoo!フリマ": 3, "ラクマ": 0}, "DR-14 お試し4球": {"メルカリ": 3, "Yahoo!フリマ": 1, "ラクマ": 0}, "DR-15": {"メルカリ": 3, "Yahoo!フリマ": 3, "ラクマ": 0}, "DR-15 お試し4球": {"メルカリ": 2, "Yahoo!フリマ": 1, "ラクマ": 0}, "金標401": {"メルカリ": 1, "Yahoo!フリマ": 3, "ラクマ": 0}, "金標401 お試し4球": {"メルカリ": 2, "Yahoo!フリマ": 1, "ラクマ": 0}, "YONEX箱": {"メルカリ": 1, "Yahoo!フリマ": 2, "ラクマ": 0}, "お試しセット": {"メルカリ": 2, "Yahoo!フリマ": 2, "ラクマ": 0}}, "2026-11": {"DR-10": {"メルカリ": 10, "Yahoo!フリマ": 0, "ラクマ": 2}, "DR-10 お試し4球": {"メルカリ": 5, "Yahoo!フリマ": 0, "ラクマ": 1}, "DR-12": {"メルカリ": 8, "Yahoo!フリマ": 0, "ラクマ": 3}, "DR-12 お試し4球": {"メルカリ": 2, "Yahoo!フリマ": 0, "ラクマ": 1}, "DR-14": {"メルカリ": 8, "Yahoo!フリマ": 0, "ラクマ": 2}, "DR-14 お試し4球": {"メルカリ": 2, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-15": {"メルカリ": 9, "Yahoo!フリマ": 0, "ラクマ": 3}, "DR-15 お試し4球": {"メルカリ": 3, "Yahoo!フリマ": 0, "ラクマ": 1}, "金標401": {"メルカリ": 10, "Yahoo!フリマ": 0, "ラクマ": 3}, "金標401 お試し4球": {"メルカリ": 2, "Yahoo!フリマ": 0, "ラクマ": 1}, "YONEX箱": {"メルカリ": 9, "Yahoo!フリマ": 0, "ラクマ": 3}, "お試しセット": {"メルカリ": 3, "Yahoo!フリマ": 0, "ラクマ": 2}}, "2026-12": {"DR-10": {"メルカリ": 4, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-10 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-12": {"メルカリ": 3, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-12 お試し4球": {"メルカリ": 1, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-14": {"メルカリ": 4, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-14 お試し4球": {"メルカリ": 1, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-15": {"メルカリ": 3, "Yahoo!フリマ": 0, "ラクマ": 0}, "DR-15 お試し4球": {"メルカリ": 1, "Yahoo!フリマ": 0, "ラクマ": 0}, "金標401": {"メルカリ": 4, "Yahoo!フリマ": 0, "ラクマ": 0}, "金標401 お試し4球": {"メルカリ": 0, "Yahoo!フリマ": 0, "ラクマ": 0}, "YONEX箱": {"メルカリ": 3, "Yahoo!フリマ": 0, "ラクマ": 0}, "お試しセット": {"メルカリ": 2, "Yahoo!フリマ": 0, "ラクマ": 0}}}, "msold": {"2026-08": {"メルカリ": 4, "Yahoo!フリマ": 1, "ラクマ": 1}, "2026-09": {"メルカリ": 6, "Yahoo!フリマ": 3, "ラクマ": 1}, "2026-10": {"メルカリ": 11, "Yahoo!フリマ": 6, "ラクマ": 0}, "2026-11": {"メルカリ": 4, "Yahoo!フリマ": 3, "ラクマ": 0}, "2026-12": {"メルカリ": 1, "Yahoo!フリマ": 0, "ラクマ": 0}}, "bcfg": {"n": 10, "rate": 0.8, "max": 2}, "built": "2026-12-14 20:40", "ver": "3"};
+const PF=["メルカリ","Yahoo!フリマ","ラクマ"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col=()=>[css('--s1'),css('--s2'),css('--s3')];
+const fmt=(n,d=0)=>n==null?'—':n.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d});
+const md=s=>{const[,m,d]=s.split('-');return (+m)+'/'+(+d)};
+const ml=m=>(+m.split('-')[1])+'月';
+const M=D.months, last=M[M.length-1];
+const daysIn=m=>{const[y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()};
+const partial=m=>D.monthly[m][PF[0]].cal<daysIn(m);
+const mlabel=m=>ml(m)+(partial(m)?`（${md(D.monthly[m][PF[0]].from_)}〜${md(D.monthly[m][PF[0]].to)}）`:'');
+const perDay=(m,p,k)=>D.monthly[m][p].cal?D.monthly[m][p][k]/D.monthly[m][p].cal:null;
+document.getElementById('meta').textContent=`期間 ${md(D.first)}〜${md(D.lastd)}・最終の記録 ${D.lastd}・ページ作成 ${D.built}（道具 v${D.ver}）`;
+document.getElementById('firstd').textContent=md(D.first);
+
+// 上の3枚 = いちばん新しい「丸1か月そろった月」
+const tm=D.target, pm=M[M.indexOf(tm)-1];  // 上の3枚=業績報告の対象の月(build.py --month)
+function chg(m0,m1,p,k){if(!m0)return'';const a=perDay(m1,p,k),b=perDay(m0,p,k);if(!b)return'';const r=(a/b-1)*100;
+ return `<span class="${r>=0?'up':'down'}">${r>=0?'▲':'▼'}${Math.abs(r).toFixed(0)}%</span>`}
+const bnote=(m,p)=>{const b=D.burst.filter(x=>x.p===p&&x.d.slice(0,7)===m);return b.length?`<div class="small"><span class="bm">▲</span> 一斉いいねの日 ${b.map(x=>md(x.d)).join('・')}（一部メンバーによるもの）＝いいねのうち ${fmt(b.reduce((s,x)=>s+x.l,0))}</div>`:''};
+function tiles(){const c=col();document.getElementById('tileTitle').textContent=`🎯 ${ml(tm)}のまとめ`;
+ document.getElementById('tiles').innerHTML=PF.map((p,i)=>{const x=D.monthly[tm][p];return `<div class="tile"><div class="pf"><span class="dot" style="background:${c[i]}"></span>${p}</div>
+ <div class="small">閲覧</div><div class="big">${fmt(x.v)} <span style="font-size:14px">${chg(pm,tm,p,'v')}</span></div>
+ <div class="small">いいね ${fmt(x.l)} ${chg(pm,tm,p,'l')}・いいね÷閲覧 ${x.v?(x.l/x.v*100).toFixed(1)+'%':'—'}</div>
+ <div class="small">公開中の出品 平均 ${fmt(x.avg,1)}件${D.msold?`・売れた ${fmt(D.msold[tm][p])}件`:''}</div>${bnote(tm,p)}</div>`}).join('');}
+
+Chart.defaults.font.family='"Hiragino Sans","Noto Sans JP",sans-serif';
+let charts=[],mode='sum',pfSel='合計',met='v',pair=null,nid='in',bx='in';
+// 週ごと(v3)。wval=新しい出品の初日の分を入れる/入れない・wshow=週の合計/1日あたり
+const W=D.weeks,wx=(w,p)=>D.weekly[w][p],wcal=w=>wx(w,PF[0]).cal,wpart=w=>wcal(w)<7;
+const wlabel=w=>`${md(wx(w,PF[0]).from_)}〜${md(wx(w,PF[0]).to)}`+(wpart(w)?`（途中・${wcal(w)}日）`:'');
+const wval=(w,p,k)=>wx(w,p)[k]-(nid==='ex'?wx(w,p)['n'+k]:0);
+const wlb=(w,p)=>wx(w,p).lb-(nid==='ex'?wx(w,p).nlb:0);
+const wshow=(w,p,k)=>mode==='sum'?wval(w,p,k):(wcal(w)?wval(w,p,k)/wcal(w):null);
+const wLabels=()=>W.map(w=>wpart(w)?[md(w)+'〜','途中']:md(w)+'〜');
+const wdy=d=>'日月火水木金土'[new Date(d+'T00:00:00').getDay()];
+const legend=()=>({position:'top',align:'start',labels:{color:css('--ink'),boxWidth:12,boxHeight:12,usePointStyle:true}});
+const xAx=()=>({ticks:{color:css('--sub'),maxRotation:0,autoSkipPadding:6},grid:{display:false},border:{color:css('--line')}});
+const bAfter=(w,p)=>{const x=wx(w,p);return x.bd.length?`　▲ 一斉いいねの日 ${x.bd.map(md).join('・')}（一部メンバーによるもの）＝この週のいいねのうち ${fmt(wlb(w,p))}`:''};
+// 線グラフ: 途中の週=白ぬきの点・一斉いいねの日がある週=▲(mark の時)
+function wline(id,val,fy,mark){const c=col(),bg=css('--card');
+ return new Chart(document.getElementById(id),{type:'line',data:{labels:wLabels(),
+  datasets:PF.map((p,i)=>({label:p,data:W.map(w=>val(w,p)),borderColor:c[i],backgroundColor:c[i],borderWidth:2,spanGaps:true,
+   pointStyle:W.map(w=>mark&&wx(w,p).bd.length?'triangle':'circle'),pointRadius:W.map(w=>mark&&wx(w,p).bd.length?7:3.5),pointHoverRadius:8,
+   pointBackgroundColor:W.map(w=>wpart(w)?bg:c[i]),pointBorderColor:c[i],pointBorderWidth:2}))},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+   plugins:{legend:legend(),tooltip:{callbacks:{title:it=>wlabel(W[it[0].dataIndex]),label:x=>`${x.dataset.label}: ${fy(x.parsed.y)}`,afterLabel:x=>mark?bAfter(W[x.dataIndex],x.dataset.label):''}}},
+   scales:{x:xAx(),y:{beginAtZero:true,ticks:{color:css('--sub'),callback:v=>fy(v,1)},grid:{color:css('--grid')},border:{display:false}}}}});}
+const fyN=(v,tick)=>v==null?'—':fmt(v,mode==='sum'||(tick&&v>=10)?0:1)+(mode==='sum'||tick?'':'／日');
+const fyP=v=>v==null?'—':v.toFixed(1)+'%';
+const fyC=(v,tick)=>v==null?'—':fmt(v,tick?0:1)+'件';
+function soldChart(){const c=col();return new Chart(document.getElementById('cS'),{type:'bar',data:{labels:wLabels(),
+ datasets:PF.map((p,i)=>({label:p,data:W.map(w=>wx(w,p).sold),backgroundColor:c[i],borderColor:css('--card'),borderWidth:1,stack:'s'}))},
+ options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:legend(),tooltip:{callbacks:{title:it=>wlabel(W[it[0].dataIndex]),label:x=>`${x.dataset.label}: ${fmt(x.parsed.y)}件`,footer:it=>`3社合計: ${fmt(it.reduce((s,x)=>s+x.parsed.y,0))}件`}}},
+  scales:{x:{...xAx(),stacked:true},y:{stacked:true,beginAtZero:true,ticks:{color:css('--sub'),precision:0},grid:{color:css('--grid')},border:{display:false}}}}});}
+function wkCharts(){const r=[wline('cV',(w,p)=>wshow(w,p,'v'),fyN,false),wline('cL',(w,p)=>wshow(w,p,'l'),fyN,true),
+  wline('cR',(w,p)=>{const v=wval(w,p,'v');return v?wval(w,p,'l')/v*100:null},fyP,true),wline('cN',(w,p)=>wx(w,p).avg,fyC,false)];
+ if(D.msold)r.push(soldChart());return r;}
+function wkTable(){const S=!!D.msold,n=S?11:10,ex=nid==='ex';
+ let h=`<tr><th>週（月曜〜）</th><th>閲覧</th><th>1日あたり</th><th>いいね</th><th>うち一斉<br>いいねの日</th><th>1日あたり</th><th>いいね÷閲覧</th><th>公開中の出品<br>(平均)</th>${S?'<th>売れた<br>件数</th>':''}<th>記録した日</th><th>新しい出品の初日の分<br>閲覧 / いいね${ex?'（入れていない）':'（左の数に入っている）'}</th></tr>`;
+ const row=(w,v,l,lb,avg,sold,rec,nv,nl,mk)=>{const cal=wcal(w);return `<tr><td>${md(wx(w,PF[0]).from_)}〜${md(wx(w,PF[0]).to)}${wpart(w)?` <span class="part">途中${cal}日</span>`:''}</td><td>${fmt(v)}</td><td>${fmt(cal?v/cal:null,1)}</td><td>${fmt(l)}${mk?' <span class="bm">▲</span>':''}</td><td>${lb?fmt(lb)+(mk?`<br><span class="part">${mk}</span>`:''):''}</td><td>${fmt(cal?l/cal:null,1)}</td><td>${v?(l/v*100).toFixed(1)+'%':'—'}</td><td>${avg==null?'':fmt(avg,1)}</td>${S?`<td>${fmt(sold)}</td>`:''}<td>${rec}</td><td>${fmt(nv)} / ${fmt(nl)}</td></tr>`};
+ PF.forEach(p=>{h+=`<tr class="pfrow"><td colspan="${n}">${p}</td></tr>`;W.forEach(w=>{const x=wx(w,p);h+=row(w,wval(w,p,'v'),wval(w,p,'l'),wlb(w,p),x.avg,x.sold,`${x.rec} / ${x.cal}日`,x.nv,x.nl,x.bd.map(md).join('・'))})});
+ h+=`<tr class="pfrow"><td colspan="${n}">3社合計</td></tr>`;const sm=f=>PF.reduce((s,p)=>s+f(p),0);
+ W.forEach(w=>{h+=row(w,sm(p=>wval(w,p,'v')),sm(p=>wval(w,p,'l')),sm(p=>wlb(w,p)),null,S?sm(p=>wx(w,p).sold):null,'',sm(p=>wx(w,p).nv),sm(p=>wx(w,p).nl),PF.filter(p=>wx(w,p).bd.length).map(p=>p+' '+wx(w,p).bd.map(md).join('・')).join('／'))});
+ document.getElementById('tWk').innerHTML=h;}
+function burstInfo(){const c=D.bcfg,def=`その売り場の公開中の出品（前の日の記録がある物・${c.n}品以上）のうち ${Math.round(c.rate*100)}%以上で、同じ日にいいねが +1〜${c.max} 増えた日`;
+ document.getElementById('bdef').textContent=def;
+ document.getElementById('burstLead').textContent=def+'。一部メンバーによるものと見なす（数字は消さずに残している）。';
+ document.getElementById('burstNote').innerHTML=`<span class="bm">▲</span>＝一斉いいねの日がある週（一部メンバーによるもの・数字は残している）: `+(D.burst.length?D.burst.map(b=>`${md(b.d)} ${b.p}`).join('／'):'なし');
+ document.getElementById('tBurst').innerHTML=`<tr><th>日</th><th>売り場</th><th>いいねが +1〜${c.max} の出品<br>／ 公開中の出品</th><th>その日のいいね</th><th>週（月曜〜）</th></tr>`+
+  (D.burst.length?D.burst.map(b=>`<tr><td>${md(b.d)}（${wdy(b.d)}）</td><td>${b.p}</td><td>${b.hit} / ${b.n}品</td><td>+${fmt(b.l)}</td><td>${md(b.w)}〜</td></tr>`).join(''):`<tr><td colspan="5">該当なし</td></tr>`);
+ if(!D.msold)document.getElementById('soldCard').style.display='none';}
+const PS=()=>pfSel==='合計'?PF:[pfSel];
+const pv=(m,g,i)=>PS().reduce((s,p)=>s+D.mprod[m][g][p][i]-(i===1&&bx==='ex'?D.mburst[m][g][p]:0),0);
+const pcal=m=>D.monthly[m][PF[0]].cal;
+const pmet=(m,g)=>met==='r'?(pv(m,g,0)?pv(m,g,1)/pv(m,g,0)*100:null):(pcal(m)?pv(m,g,met==='v'?0:1)/pcal(m):null);
+function prodChart(){const mc=['--m1','--m2','--m3','--m4'].map(css);const mcol=M.map((m,i)=>mc[Math.max(0,mc.length-M.length+i)]);
+ const gs=[...D.groups].sort((a,b)=>(pmet(tm,b,'v')||0)-(pmet(tm,a,'v')||0));
+ const unit=met==='r'?(v=>v==null?'—':v.toFixed(1)+'%'):(v=>v==null?'—':fmt(v,1)+'／日');
+ document.getElementById('prodTitle').textContent=`${pfSel==='合計'?'3社合計':pfSel}・${{v:'閲覧（1日あたり）',l:'いいね（1日あたり）',r:'いいね÷閲覧'}[met]}${bx==='ex'&&met!=='v'?'（一斉いいねの日のいいねを除く）':''}`;
+ return new Chart(document.getElementById('cP'),{type:'bar',data:{labels:gs,datasets:M.map((m,i)=>({label:ml(m)+(partial(m)?'（途中）':''),data:gs.map(g=>pmet(m,g)),backgroundColor:mcol[i],borderColor:css('--card'),borderWidth:{top:1,bottom:1,left:0,right:0},borderRadius:{topRight:4,bottomRight:4},borderSkipped:'start',categoryPercentage:.8,barPercentage:.92}))},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false,axis:'y'},
+   plugins:{legend:{position:'top',align:'start',labels:{color:css('--ink'),boxWidth:12,boxHeight:12,usePointStyle:true}},tooltip:{callbacks:{label:x=>`${x.dataset.label}: ${unit(x.parsed.x)}（${fmt(pv(M[x.datasetIndex],x.label,0))}閲覧 / ${fmt(pv(M[x.datasetIndex],x.label,1))}いいね）`}}},
+   scales:{y:{ticks:{color:css('--ink')},grid:{display:false},border:{color:css('--line')}},x:{beginAtZero:true,ticks:{color:css('--sub'),callback:v=>met==='r'?v+'%':fmt(v)},grid:{color:css('--grid')},border:{display:false}}}}});}
+function diffChart(){const[a,b]=pair.split('|');const d=g=>{const x=pcal(b)?pv(b,g,0)/pcal(b):0,y=pcal(a)?pv(a,g,0)/pcal(a):0;return x-y};
+ const gs=[...D.groups].sort((p,q)=>d(q)-d(p));const up=css('--up'),dn=css('--down');
+ return new Chart(document.getElementById('cD'),{type:'bar',data:{labels:gs,datasets:[{label:`${ml(a)}→${ml(b)}`,data:gs.map(d),backgroundColor:gs.map(g=>d(g)>=0?up:dn),borderRadius:4,borderSkipped:false,barPercentage:.7}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>{const g=x.label,va=pcal(a)?pv(a,g,0)/pcal(a):0,vb=pcal(b)?pv(b,g,0)/pcal(b):0;return `${ml(a)} ${fmt(va,1)} → ${ml(b)} ${fmt(vb,1)}／日（${x.parsed.x>=0?'+':''}${fmt(x.parsed.x,1)}）`}}}},
+   scales:{y:{ticks:{color:css('--ink')},grid:{display:false},border:{display:false}},x:{ticks:{color:css('--sub'),callback:v=>(v>0?'+':'')+fmt(v)},grid:{color:ctx=>ctx.tick.value===0?css('--sub'):css('--grid')},border:{display:false}}}}});}
+function monTable(){let h=`<tr><th>月</th><th>閲覧</th><th>1日あたり</th><th>いいね</th><th>1日あたり</th><th>いいね÷閲覧</th><th>公開中の出品<br>(平均)</th><th>記録した日</th></tr>`;
+ PF.forEach(p=>{h+=`<tr class="pfrow"><td colspan="8">${p}</td></tr>`;M.forEach(m=>{const x=D.monthly[m][p];
+  h+=`<tr><td>${mlabel(m)}</td><td>${fmt(x.v)}</td><td>${fmt(perDay(m,p,'v'),1)}</td><td>${fmt(x.l)}</td><td>${fmt(perDay(m,p,'l'),1)}</td><td>${x.v?(x.l/x.v*100).toFixed(1)+'%':'—'}</td><td>${fmt(x.avg,1)}</td><td>${x.rec} / ${x.cal}日</td></tr>`})});
+ h+=`<tr class="pfrow"><td colspan="8">3社合計</td></tr>`;M.forEach(m=>{const v=PF.reduce((s,p)=>s+D.monthly[m][p].v,0),l=PF.reduce((s,p)=>s+D.monthly[m][p].l,0),cal=D.monthly[m][PF[0]].cal;
+  h+=`<tr><td>${mlabel(m)}</td><td><b>${fmt(v)}</b></td><td>${fmt(cal?v/cal:null,1)}</td><td><b>${fmt(l)}</b></td><td>${fmt(cal?l/cal:null,1)}</td><td>${v?(l/v*100).toFixed(1)+'%':'—'}</td><td></td><td></td></tr>`});
+ document.getElementById('tMon').innerHTML=h;}
+function prodTable(){const ps=pfSel==='合計'?PF:[pfSel];const val=(m,g,i)=>ps.reduce((s,p)=>s+D.mprod[m][g][p][i]-(i===1&&bx==='ex'?D.mburst[m][g][p]:0),0);
+ const gs=[...D.groups].sort((a,b)=>val(tm,b,0)-val(tm,a,0));
+ let h=`<tr><th>商品${bx==='ex'?'<br><span class="part">いいねは一斉いいねの日を除く</span>':''}</th>${M.map(m=>`<th>${ml(m)}${partial(m)?'<br><span class="part">途中</span>':''}</th>`).join('')}</tr>`;
+ gs.forEach(g=>{h+=`<tr><td>${g}</td>${M.map(m=>`<td>${fmt(val(m,g,0))} / ${fmt(val(m,g,1))}</td>`).join('')}</tr>`});
+ h+=`<tr><td><b>合計</b></td>${M.map(m=>`<td><b>${fmt(gs.reduce((s,g)=>s+val(m,g,0),0))} / ${fmt(gs.reduce((s,g)=>s+val(m,g,1),0))}</b></td>`).join('')}</tr>`;
+ document.getElementById('tProd').innerHTML=h;}
+const sel=document.getElementById('pfSel');sel.innerHTML=['合計',...PF].map(p=>`<button data-v="${p}" class="${p==='合計'?'on':''}">${p==='合計'?'3社合計':p}</button>`).join('');
+const pairs=M.slice(1).map((m,i)=>M[i]+'|'+m);pair=M[M.indexOf(tm)-1]+'|'+tm;
+document.getElementById('pairSel').innerHTML=pairs.map(p=>{const[a,b]=p.split('|');return `<button data-v="${p}" class="${p===pair?'on':''}">${ml(a)}→${ml(b)}${partial(b)?'（途中）':''}</button>`}).join('');
+function draw(){charts.forEach(c=>c.destroy());tiles();charts=[...wkCharts(),prodChart(),diffChart()];wkTable();monTable();prodTable();}
+[['mode',v=>mode=v],['nidSel',v=>nid=v],['bxSel',v=>bx=v],['pfSel',v=>pfSel=v],['metSel',v=>met=v],['pairSel',v=>pair=v]].forEach(([id,f])=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));f(b.dataset.v);draw();}));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+burstInfo();draw();
+</script></body></html>
