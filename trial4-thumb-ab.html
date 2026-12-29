@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>4球お試しの画像 AとB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "BIZ UDPGothic", -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: linear-gradient(135deg, #f8f9fc 0%, #e8eef9 100%);
+  color: #1a1a2e; line-height: 1.6; padding: 16px; font-size: 16px;
+}
+.container { max-width: 480px; margin: 0 auto; }
+header {
+  background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);
+  color: #fff; padding: 24px 20px; border-radius: 14px; margin-bottom: 12px; text-align: center;
+}
+header h1 { font-size: 1.55em; }
+header p { font-size: .92em; opacity: .95; margin-top: 4px; }
+
+/* 数字タイル */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.tile { background: #fff; border-radius: 12px; padding: 10px 4px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.tile .ic { font-size: 1.5em; line-height: 1.2; }
+.tile .v { font-weight: 700; font-size: 1.05em; }
+.tile .s { font-size: .8em; color: #555; }
+
+.card {
+  background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06); border-top: 6px solid #4285F4;
+}
+.card.green { border-top-color: #34A853; }
+.card.yellow { border-top-color: #FBBC04; }
+.card.red { border-top-color: #EA4335; }
+.card.gray { border-top-color: #9aa0a6; }
+h2 { font-size: 1.12em; margin-bottom: 12px; color: #1967d2; }
+.green h2 { color: #1e8e3e; } .yellow h2 { color: #b06000; } .red h2 { color: #d93025; } .gray h2 { color: #3c4043; }
+
+/* しくみの図 */
+.flow { display: grid; gap: 0; }
+.node { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 12px; }
+.node .ic { font-size: 1.7em; flex: 0 0 36px; text-align: center; }
+.node .t { font-weight: 700; }
+.node .s { font-size: .86em; color: #444; }
+.muse { background: #f3e8fd; }
+.folder { background: #fef7e0; }
+.cc { background: #e8f0fe; }
+.arrow { text-align: center; font-size: .86em; color: #5f6368; padding: 3px 0; }
+.arrow b { color: #d93025; }
+.loop { margin-top: 8px; text-align: center; font-size: .9em; background: #e6f4ea; border-radius: 10px; padding: 6px; }
+.fuji { margin-top: 8px; text-align: center; font-size: .95em; border: 2px dashed #9aa0a6; border-radius: 10px; padding: 6px; }
+
+/* 止まる所 */
+.stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stop { background: #fce8e6; border-radius: 10px; padding: 10px 4px; text-align: center; font-size: .88em; font-weight: 700; }
+.stop .ic { font-size: 1.5em; display: block; }
+.then { margin-top: 10px; text-align: center; font-size: .93em; }
+.lock { margin-top: 8px; background: #f1f3f4; border-radius: 10px; padding: 8px 10px; font-size: .9em; }
+
+/* 実例グラフ */
+.big { text-align: center; font-size: 2em; font-weight: 700; color: #1967d2; line-height: 1.2; }
+.big small { font-size: .45em; color: #3c4043; font-weight: 400; }
+.bars { margin-top: 12px; display: grid; gap: 8px; }
+.bar .lb { display: flex; justify-content: space-between; font-size: .88em; }
+.bar .track { background: #f1f3f4; border-radius: 6px; height: 16px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 6px; }
+.before .fill { background: #bdc1c6; width: 100%; }
+.after .fill { background: #4285F4; width: 92.3%; }
+.cap { margin-top: 10px; font-size: .88em; color: #3c4043; }
+
+ul.pt { margin-left: 1.1em; }
+ul.pt li { margin: 2px 0; }
+details { margin-top: 10px; background: #f8f9fa; border-radius: 10px; padding: 8px 12px; }
+summary { cursor: pointer; color: #1967d2; font-weight: 700; font-size: .93em; }
+details ul { margin: 6px 0 0 1.1em; font-size: .92em; }
+footer { text-align: center; font-size: .85em; color: #5f6368; padding: 6px 0 24px; }
+@media (max-width: 600px) { body { padding: 10px; } header h1 { font-size: 1.4em; } }
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pick{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pick img,.g img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid #dadce0}
+.pick .n{font-size:1.5em;font-weight:700;line-height:1.3} .pick .s{font-size:.9em;color:#3c4043;margin-top:4px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px} .g a{display:block}
+.lab{font-weight:700;margin:12px 0 6px;padding:4px 10px;border-radius:8px;color:#fff} .lab.a{background:#5f6368} .lab.b{background:#1967d2}
+.sub{font-size:.94em;color:#3c4043;margin-top:-6px} .ask{text-align:center;font-weight:700;font-size:1.05em}
+</style></head><body><div class="container">
+<header><h1>4球お試しの画像<br>AとB</h1><p>1枚目の写真を替えます。どっちがいい？</p></header>
+<div class="two"><div class="pick"><div class="n">A</div><img src="trial4-thumb/A-price-DR-14.jpg" alt="Aの見本" width="720" height="720"><div class="s">白い背景</div></div>
+<div class="pick"><div class="n">B</div><img src="trial4-thumb/B-price-DR-14.jpg" alt="Bの見本" width="720" height="720"><div class="s">上は白・下だけ色</div></div></div>
+<div class="card yellow"><h2>💴 値段とハートが乗った時</h2><p class="sub">フリマの一覧で、お客さまが見る形</p>
+<div class="lab a">A　白い背景</div><div class="g"><a href="trial4-thumb/A-price-DR-10.jpg"><img src="trial4-thumb/A-price-DR-10.jpg" alt="A 💴 値段とハートが乗った時 DR-10" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-price-DR-12.jpg"><img src="trial4-thumb/A-price-DR-12.jpg" alt="A 💴 値段とハートが乗った時 DR-12" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-price-DR-14.jpg"><img src="trial4-thumb/A-price-DR-14.jpg" alt="A 💴 値段とハートが乗った時 DR-14" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-price-DR-15.jpg"><img src="trial4-thumb/A-price-DR-15.jpg" alt="A 💴 値段とハートが乗った時 DR-15" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-price-JB401.jpg"><img src="trial4-thumb/A-price-JB401.jpg" alt="A 💴 値段とハートが乗った時 JB401" loading="lazy" width="720" height="720"></a></div>
+<div class="lab b">B　上は白・下だけ色</div><div class="g"><a href="trial4-thumb/B-price-DR-10.jpg"><img src="trial4-thumb/B-price-DR-10.jpg" alt="B 💴 値段とハートが乗った時 DR-10" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-price-DR-12.jpg"><img src="trial4-thumb/B-price-DR-12.jpg" alt="B 💴 値段とハートが乗った時 DR-12" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-price-DR-14.jpg"><img src="trial4-thumb/B-price-DR-14.jpg" alt="B 💴 値段とハートが乗った時 DR-14" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-price-DR-15.jpg"><img src="trial4-thumb/B-price-DR-15.jpg" alt="B 💴 値段とハートが乗った時 DR-15" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-price-JB401.jpg"><img src="trial4-thumb/B-price-JB401.jpg" alt="B 💴 値段とハートが乗った時 JB401" loading="lazy" width="720" height="720"></a></div></div>
+<div class="card "><h2>🛒 フリマ用（元の画像）</h2><p class="sub">型番は、値段とハートの間に来る場所</p>
+<div class="lab a">A　白い背景</div><div class="g"><a href="trial4-thumb/A-furima-DR-10.jpg"><img src="trial4-thumb/A-furima-DR-10.jpg" alt="A 🛒 フリマ用（元の画像） DR-10" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-furima-DR-12.jpg"><img src="trial4-thumb/A-furima-DR-12.jpg" alt="A 🛒 フリマ用（元の画像） DR-12" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-furima-DR-14.jpg"><img src="trial4-thumb/A-furima-DR-14.jpg" alt="A 🛒 フリマ用（元の画像） DR-14" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-furima-DR-15.jpg"><img src="trial4-thumb/A-furima-DR-15.jpg" alt="A 🛒 フリマ用（元の画像） DR-15" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-furima-JB401.jpg"><img src="trial4-thumb/A-furima-JB401.jpg" alt="A 🛒 フリマ用（元の画像） JB401" loading="lazy" width="720" height="720"></a></div>
+<div class="lab b">B　上は白・下だけ色</div><div class="g"><a href="trial4-thumb/B-furima-DR-10.jpg"><img src="trial4-thumb/B-furima-DR-10.jpg" alt="B 🛒 フリマ用（元の画像） DR-10" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-furima-DR-12.jpg"><img src="trial4-thumb/B-furima-DR-12.jpg" alt="B 🛒 フリマ用（元の画像） DR-12" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-furima-DR-14.jpg"><img src="trial4-thumb/B-furima-DR-14.jpg" alt="B 🛒 フリマ用（元の画像） DR-14" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-furima-DR-15.jpg"><img src="trial4-thumb/B-furima-DR-15.jpg" alt="B 🛒 フリマ用（元の画像） DR-15" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-furima-JB401.jpg"><img src="trial4-thumb/B-furima-JB401.jpg" alt="B 🛒 フリマ用（元の画像） JB401" loading="lazy" width="720" height="720"></a></div></div>
+<div class="card green"><h2>🏪 EC用</h2><p class="sub">値段が乗らないので、型番を大きく</p>
+<div class="lab a">A　白い背景</div><div class="g"><a href="trial4-thumb/A-ec-DR-10.jpg"><img src="trial4-thumb/A-ec-DR-10.jpg" alt="A 🏪 EC用 DR-10" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-ec-DR-12.jpg"><img src="trial4-thumb/A-ec-DR-12.jpg" alt="A 🏪 EC用 DR-12" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-ec-DR-14.jpg"><img src="trial4-thumb/A-ec-DR-14.jpg" alt="A 🏪 EC用 DR-14" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-ec-DR-15.jpg"><img src="trial4-thumb/A-ec-DR-15.jpg" alt="A 🏪 EC用 DR-15" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/A-ec-JB401.jpg"><img src="trial4-thumb/A-ec-JB401.jpg" alt="A 🏪 EC用 JB401" loading="lazy" width="720" height="720"></a></div>
+<div class="lab b">B　上は白・下だけ色</div><div class="g"><a href="trial4-thumb/B-ec-DR-10.jpg"><img src="trial4-thumb/B-ec-DR-10.jpg" alt="B 🏪 EC用 DR-10" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-ec-DR-12.jpg"><img src="trial4-thumb/B-ec-DR-12.jpg" alt="B 🏪 EC用 DR-12" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-ec-DR-14.jpg"><img src="trial4-thumb/B-ec-DR-14.jpg" alt="B 🏪 EC用 DR-14" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-ec-DR-15.jpg"><img src="trial4-thumb/B-ec-DR-15.jpg" alt="B 🏪 EC用 DR-15" loading="lazy" width="720" height="720"></a><a href="trial4-thumb/B-ec-JB401.jpg"><img src="trial4-thumb/B-ec-JB401.jpg" alt="B 🏪 EC用 JB401" loading="lazy" width="720" height="720"></a></div></div>
+<div class="card red"><h2>🗳️ 教えてほしいこと</h2><p class="ask">LINEで「A」か「B」と<br>返事をください</p>
+<details><summary>くわしく ▸</summary><ul><li>今の1枚目は、床に置いた写真です。4球の実物の写真は、2枚目に残します</li><li>球は本物の写真を切り抜いた物です。絵ではありません</li><li>値段とハートは、ヤフーフリマの一覧をまねて重ねました（値段は12月28日の出品の値段）</li><li>売れた後の「SOLD」の印は、左上の文字に少しかかります</li><li>画像を押すと大きく見られます</li></ul></details></div>
+<footer>直したい所も、そのままLINEへ｜2026/12/29</footer></div></body></html>
